@@ -3944,6 +3944,8 @@ function initMobileShell() {
   const mobileShell = document.getElementById('mobile-shell');
   if (!mobileShell) return;
 
+  const homeFeed = document.getElementById('mobile-home-feed');
+  const themeColorMeta = document.getElementById('mobile-theme-color');
   const menuOverlay = document.getElementById('mobile-menu-overlay');
   const navMenuBtn = document.getElementById('mobile-nav-menu');
   const navContactsBtn = document.getElementById('mobile-nav-contacts');
@@ -3953,14 +3955,39 @@ function initMobileShell() {
   const menuAboutBtn = document.getElementById('mobile-menu-about');
   const projectSlides = mobileShell.querySelectorAll('.mobile-project-slide[data-mobile-project]');
 
+  function syncMobileThemeColor() {
+    if (!themeColorMeta || window.innerWidth > 1023) return;
+    if (document.body.classList.contains('mobile-menu-open')) {
+      themeColorMeta.setAttribute('content', '#FAFAFA');
+      return;
+    }
+    if (document.body.classList.contains('about-active') || document.body.classList.contains('archive-active')) {
+      themeColorMeta.setAttribute('content', '#FFFFFF');
+      return;
+    }
+    if (homeFeed) {
+      const threshold = (homeFeed.clientHeight || window.innerHeight) * 0.45;
+      const nextColor = homeFeed.scrollTop >= threshold ? '#000000' : '#FAFAFA';
+      if (themeColorMeta.getAttribute('content') !== nextColor) {
+        themeColorMeta.setAttribute('content', nextColor);
+      }
+    }
+  }
+
+  if (homeFeed) {
+    homeFeed.addEventListener('scroll', syncMobileThemeColor, { passive: true });
+  }
+
   function openMobileMenu() {
     document.body.classList.add('mobile-menu-open');
     if (menuOverlay) menuOverlay.setAttribute('aria-hidden', 'false');
+    syncMobileThemeColor();
   }
 
   function closeMobileMenu() {
     document.body.classList.remove('mobile-menu-open');
     if (menuOverlay) menuOverlay.setAttribute('aria-hidden', 'true');
+    syncMobileThemeColor();
   }
 
   function closeAllActiveOverlays() {
@@ -4000,13 +4027,12 @@ function initMobileShell() {
     }
 
     closeAllActiveOverlays();
-    const mobileContacts = document.getElementById('mobile-contacts-section');
-    if (mobileContacts) {
+    if (homeFeed) {
       requestAnimationFrame(() => {
-        mobileContacts.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const maxTop = Math.max(0, homeFeed.scrollHeight - homeFeed.clientHeight);
+        homeFeed.scrollTo({ top: maxTop, behavior: 'smooth' });
+        syncMobileThemeColor();
       });
-    } else if (typeof window.goToContactsSection === 'function') {
-      window.goToContactsSection(false);
     }
   }
 
@@ -4044,9 +4070,10 @@ function initMobileShell() {
       closeMobileMenu();
       closeAllActiveOverlays();
       const firstProject = mobileShell.querySelector('.mobile-project-slide[data-mobile-project="1"]');
-      if (firstProject) {
+      if (homeFeed && firstProject) {
         requestAnimationFrame(() => {
-          firstProject.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          homeFeed.scrollTo({ top: firstProject.offsetTop, behavior: 'smooth' });
+          syncMobileThemeColor();
         });
       }
     });
@@ -4058,6 +4085,7 @@ function initMobileShell() {
       closeMobileMenu();
       if (typeof window.openAboutScreen === 'function') {
         window.openAboutScreen();
+        syncMobileThemeColor();
       }
     });
   }
