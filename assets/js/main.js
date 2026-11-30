@@ -2207,11 +2207,22 @@ function initLucioGallery() {
     const furnitureSec = screen ? screen.querySelector('.lucio-furniture-section') : null;
     if (furnitureSec) {
       const fRect = furnitureSec.getBoundingClientRect();
-      if (fRect.top <= winH * 0.55) {
+      const triggerRatio = window.innerWidth <= 1023 ? 0.78 : 0.55;
+      if (fRect.top <= winH * triggerRatio) {
         furnitureSec.classList.add('is-revealed');
       } else if (fRect.top >= winH * 0.95) {
         furnitureSec.classList.remove('is-revealed');
       }
+    }
+
+    // 2.2 Mobile only: fade-in / fade-out titoletti sezione (/ INTERACTION, / MECHANISM, ecc.)
+    if (window.innerWidth <= 1023) {
+      cards.forEach((card) => {
+        if (card.classList.contains('mobile-hide-card')) return;
+        const cRect = card.getBoundingClientRect();
+        const inActionZone = cRect.top <= winH * 0.88 && cRect.bottom >= winH * 0.14;
+        card.classList.toggle('is-mobile-active', inActionZone);
+      });
     }
 
     // 3. Gestione visibilità e cambio dinamico del Titolo Sticky
@@ -3065,7 +3076,8 @@ function initContactsMotion() {
     { screenId: 'dea-screen', drawerId: 'dea-contacts-section' },
     { screenId: 'utopia-screen', drawerId: 'utopia-contacts-section' },
     { screenId: 'climbex-screen', drawerId: 'climbex-contacts-section' },
-    { screenId: 'nyo-screen', drawerId: 'nyo-contacts-section' }
+    { screenId: 'nyo-screen', drawerId: 'nyo-contacts-section' },
+    { screenId: 'mobile-home-feed', drawerId: 'mobile-contacts-section' }
   ];
 
   function getState(drawer) {
@@ -3948,6 +3960,7 @@ function initMobileShell() {
   const themeColorMeta = document.getElementById('mobile-theme-color');
   const menuOverlay = document.getElementById('mobile-menu-overlay');
   const navMenuBtn = document.getElementById('mobile-nav-menu');
+  const navWorksBtn = document.getElementById('mobile-nav-works');
   const navContactsBtn = document.getElementById('mobile-nav-contacts');
   const menuContactsBtn = document.getElementById('mobile-menu-contacts');
   const menuCloseBtn = document.getElementById('mobile-menu-close');
@@ -4015,7 +4028,11 @@ function initMobileShell() {
         const screen = document.getElementById(item.screenId);
         const drawer = document.getElementById(item.drawerId);
         if (screen && drawer) {
-          screen.scrollTo({ top: drawer.offsetTop, behavior: 'smooth' });
+          if (window.contactsMotion) {
+            window.contactsMotion.slingToContacts(screen, drawer);
+          } else {
+            screen.scrollTo({ top: drawer.offsetTop, behavior: 'smooth' });
+          }
           return;
         }
       }
@@ -4027,10 +4044,15 @@ function initMobileShell() {
     }
 
     closeAllActiveOverlays();
+    const mobileContacts = document.getElementById('mobile-contacts-section');
     if (homeFeed) {
       requestAnimationFrame(() => {
-        const maxTop = Math.max(0, homeFeed.scrollHeight - homeFeed.clientHeight);
-        homeFeed.scrollTo({ top: maxTop, behavior: 'smooth' });
+        if (mobileContacts && window.contactsMotion) {
+          window.contactsMotion.slingToContacts(homeFeed, mobileContacts);
+        } else {
+          const maxTop = Math.max(0, homeFeed.scrollHeight - homeFeed.clientHeight);
+          homeFeed.scrollTo({ top: maxTop, behavior: 'smooth' });
+        }
         syncMobileThemeColor();
       });
     }
@@ -4040,6 +4062,21 @@ function initMobileShell() {
     navMenuBtn.addEventListener('click', (e) => {
       e.preventDefault();
       openMobileMenu();
+    });
+  }
+
+  if (navWorksBtn) {
+    navWorksBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      closeAllActiveOverlays();
+      const firstProject = mobileShell.querySelector('.mobile-project-slide[data-mobile-project="1"]');
+      if (homeFeed && firstProject) {
+        requestAnimationFrame(() => {
+          homeFeed.scrollTo({ top: firstProject.offsetTop, behavior: 'smooth' });
+          syncMobileThemeColor();
+        });
+      }
     });
   }
 
@@ -4096,7 +4133,14 @@ function initMobileShell() {
       closeMobileMenu();
       switch (id) {
         case '1':
-          if (typeof window.openLucioScreen === 'function') window.openLucioScreen(0);
+          if (typeof window.openLucioScreen === 'function') {
+            window.openLucioScreen(0);
+            requestAnimationFrame(() => {
+              const lucioScreen = document.getElementById('lucio-screen');
+              if (lucioScreen) lucioScreen.dispatchEvent(new Event('scroll'));
+              if (window.syncProjectEndNavArrows) window.syncProjectEndNavArrows();
+            });
+          }
           break;
         case '2':
           if (typeof window.openDeaScreen === 'function') window.openDeaScreen(0);

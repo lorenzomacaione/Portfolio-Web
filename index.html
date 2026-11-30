@@ -8,10 +8,10 @@
   <title>LORENZO MACAIONE — INDUSTRIAL DESIGNER</title>
   <meta name="description" content="Portfolio of Lorenzo Macaione, Industrial Designer based in Milan. Specialized in product development, from concept to reality.">
 
-  <!-- Google Font: DM Sans (Regular 400, SemiBold 600, Bold 700) -->
+  <!-- Google Font: DM Sans (Regular 400, Medium 500, SemiBold 600, Bold 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,600;1,9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500;1,9..40,600;1,9..40,700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -4648,7 +4648,9 @@
     /* ========================================================================
        MOBILE SHELL (HIDDEN ON PC >= 1024px — ZERO IMPACT ON DESKTOP)
        ======================================================================== */
-    .mobile-shell {
+    .mobile-shell,
+    .mobile-section-kicker,
+    .mobile-project-contacts {
       display: none !important;
     }
 
@@ -4727,6 +4729,40 @@
         pointer-events: auto;
         padding: 4px 0;
         -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Su schermata progetto mobile: al posto di MENU appare WORKS (stesso stile grande e Bold di Reference 2) */
+      .mobile-nav-works-btn {
+        display: none;
+        background: transparent;
+        color: #FFFFFF !important;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(24px, 7.2vw, 32px) !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        letter-spacing: 0.01em !important;
+        text-transform: uppercase !important;
+        cursor: pointer;
+        pointer-events: auto;
+        padding: 0;
+        margin-top: -4px;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body.lucio-active .mobile-nav-menu,
+      body.dea-active .mobile-nav-menu,
+      body.utopia-active .mobile-nav-menu,
+      body.climbex-active .mobile-nav-menu,
+      body.nyo-active .mobile-nav-menu {
+        display: none !important;
+      }
+
+      body.lucio-active .mobile-nav-works-btn,
+      body.dea-active .mobile-nav-works-btn,
+      body.utopia-active .mobile-nav-works-btn,
+      body.climbex-active .mobile-nav-works-btn,
+      body.nyo-active .mobile-nav-works-btn {
+        display: inline-block !important;
       }
 
       /* Mobile Home Feed — contenitore scroll nativo isolato (elimina ogni lock o salto su iOS Safari) */
@@ -4989,8 +5025,9 @@
         font-weight: 700 !important;
       }
 
-      /* 4. Schermata CONTACTS finale compatta dopo NYO (Reference 1: lascia visibile una porzione di NYO sopra) */
+      /* 4. Schermata CONTACTS finale compatta dopo NYO (Reference 1: lascia visibile una porzione di NYO sopra + effetto bounce) */
       .mobile-contacts-section {
+        --contacts-offset: 0px;
         position: relative;
         width: 100%;
         min-height: 54%;
@@ -5003,6 +5040,8 @@
         box-sizing: border-box;
         flex-shrink: 0;
         overflow: hidden;
+        transform: translate3d(0, var(--contacts-offset, 0px), 0);
+        will-change: transform;
       }
 
       .mobile-contacts-header {
@@ -5084,6 +5123,336 @@
       .mobile-contacts-time span {
         font-weight: 400 !important;
         color: #000000 !important;
+      }
+
+      /* ======================================================================
+         MOBILE LUCIO PROJECT PAGE (SOLO VIEWPORT <= 1023px — ZERO IMPATTO PC)
+         ====================================================================== */
+      #lucio-screen.project-screen {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        z-index: 40;
+      }
+
+      /* 1. Immagine di apertura a metà schermata (50svh) per rispettare il taglio orizzontale */
+      #lucio-screen .lucio-hero-fullscreen {
+        width: 100% !important;
+        height: 50vh !important;
+        height: 50svh !important;
+        overflow: hidden;
+      }
+
+      #lucio-screen .lucio-hero-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+      }
+
+      /* 2. Sezione Brief: stile e dimensione identici a "INDUSTRIAL DESIGNER BASED IN..." */
+      #lucio-screen .lucio-brief-section {
+        width: 100% !important;
+        padding: clamp(26px, 6.8vw, 36px) clamp(14px, 4.1vw, 20px) clamp(44px, 11vw, 64px) !important;
+      }
+
+      #lucio-screen .lucio-brief-text {
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        font-weight: 700 !important;
+        line-height: 1.16 !important;
+        letter-spacing: -0.01em !important;
+        color: #000000 !important;
+        margin: 0 0 clamp(32px, 8.5vw, 48px) 0 !important;
+      }
+
+      #lucio-screen .lucio-brief-line {
+        display: inline !important;
+        font-weight: 700 !important;
+      }
+
+      #lucio-screen .lucio-brief-line::after {
+        content: ' ';
+      }
+
+      /* 3. Informazioni progettuali: valori come navbar (Regular 400), titoletti grigi Medium (500) */
+      #lucio-screen .lucio-project-info {
+        gap: clamp(20px, 5.5vw, 28px) !important;
+      }
+
+      #lucio-screen .lucio-info-group {
+        gap: 4px !important;
+      }
+
+      #lucio-screen .lucio-info-label {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 500 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.015em !important;
+        color: #888888 !important;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+      }
+
+      #lucio-screen .lucio-info-slash {
+        position: static !important;
+        display: inline !important;
+        margin-right: 0.28em !important;
+        font-weight: 500 !important;
+        color: #888888 !important;
+      }
+
+      #lucio-screen .lucio-info-val {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 400 !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0.015em !important;
+        color: #000000 !important;
+        white-space: normal !important;
+      }
+
+      /* 4. Tutte le immagini a piena larghezza 100% (non allineate a destra come su PC) */
+      #lucio-screen .lucio-toast-fullscreen {
+        width: 100% !important;
+        margin-bottom: clamp(42px, 11vw, 64px) !important;
+      }
+
+      /* 5. Sezione LUCIO1 + "DESIGNED AS A PIECE OF FURNITURE" sotto l'immagine su 1-2 righe */
+      #lucio-screen .lucio-furniture-section {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        padding: 0 !important;
+        margin-bottom: clamp(48px, 12vw, 72px) !important;
+      }
+
+      #lucio-screen .lucio-furniture-images-col {
+        width: 100% !important;
+        margin-left: 0 !important;
+      }
+
+      #lucio-screen .lucio-furniture-titles-col {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: clamp(18px, 4.8vw, 26px) clamp(14px, 4.1vw, 20px) 0 !important;
+      }
+
+      #lucio-screen .lucio-furniture-title {
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        font-weight: 700 !important;
+        line-height: 1.16 !important;
+        letter-spacing: -0.01em !important;
+        color: #000000 !important;
+      }
+
+      #lucio-screen .lucio-sculptural-line {
+        display: inline !important;
+      }
+
+      #lucio-screen .lucio-sculptural-line::after {
+        content: ' ';
+      }
+
+      #lucio-screen .sculpture-word {
+        font-weight: 700 !important;
+      }
+
+      /* 6. Galleria immagini a tutta larghezza + titoletti sezione con fade-in/fade-out */
+      #lucio-screen .lucio-gallery-section {
+        width: 100% !important;
+        display: block !important;
+        padding: 0 !important;
+      }
+
+      #lucio-screen .lucio-titles-col {
+        display: none !important;
+      }
+
+      #lucio-screen .lucio-images-col {
+        width: 100% !important;
+        margin-left: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: clamp(46px, 12vw, 68px) !important;
+      }
+
+      #lucio-screen .lucio-image-card {
+        width: 100% !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Nasconde su mobile LUCIO_mechanism + "/ HOW DOES IT WORK?" */
+      #lucio-screen .mobile-hide-card {
+        display: none !important;
+      }
+
+      /* Titoletto sezione in alto a sinistra sopra l'immagine con fade-in/fade-out */
+      #lucio-screen .mobile-section-kicker {
+        display: block !important;
+        order: 1;
+        padding: 0 clamp(14px, 4.1vw, 20px) clamp(10px, 2.8vw, 14px);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0.015em !important;
+        color: #888888 !important;
+        text-transform: uppercase !important;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      #lucio-screen .lucio-image-card.is-mobile-active .mobile-section-kicker {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      #lucio-screen .lucio-card-media {
+        order: 2;
+        width: 100% !important;
+        margin: 0 !important;
+      }
+
+      #lucio-screen .lucio-card-media img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+
+      /* Descrizioni spostate sotto l'immagine a piena larghezza con i margini */
+      #lucio-screen .lucio-card-side-desc {
+        order: 3;
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px) 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      #lucio-screen .lucio-card-side-desc::before {
+        display: none !important;
+      }
+
+      #lucio-screen .desc-proximity-fade {
+        opacity: 1 !important;
+      }
+
+      /* Frase Lucio_interaction ("THE ENTIRE BODY BECOMES...") identica a CONTACTS della navbar */
+      #lucio-screen .interaction-line-light,
+      #lucio-screen .interaction-line-bold {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 400 !important;
+        line-height: 1.38 !important;
+        letter-spacing: 0.015em !important;
+        color: #000000 !important;
+        white-space: normal !important;
+      }
+
+      /* Domanda progettuale "/ WHAT ABOUT THE CRUMBS?" grande Bold + testo descrittivo come navbar */
+      #lucio-screen .lucio-side-desc-heading {
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        font-weight: 700 !important;
+        line-height: 1.16 !important;
+        letter-spacing: -0.01em !important;
+        color: #000000 !important;
+        white-space: normal !important;
+        margin: 0 0 clamp(12px, 3.2vw, 16px) 0 !important;
+      }
+
+      #lucio-screen .lucio-side-desc-body {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 400 !important;
+        line-height: 1.38 !important;
+        letter-spacing: 0.015em !important;
+        color: #000000 !important;
+      }
+
+      #lucio-screen .lucio-side-desc-body p {
+        font-weight: 400 !important;
+        margin: 0 0 clamp(10px, 2.8vw, 14px) 0 !important;
+      }
+
+      #lucio-screen .lucio-final-fullscreen {
+        width: 100% !important;
+        margin-top: clamp(46px, 12vw, 68px) !important;
+      }
+
+      /* 7. Navigazione Previous / Next Project coerente su mobile (senza numeretto) */
+      .project-end-nav {
+        width: 100% !important;
+        padding: clamp(64px, 15vw, 96px) clamp(14px, 4.1vw, 20px) clamp(72px, 17vw, 110px) !important;
+        gap: 16px !important;
+      }
+
+      .project-end-nav .pnav-num {
+        display: none !important;
+      }
+
+      .project-end-nav .pnav-kicker {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0.015em !important;
+        color: #888888 !important;
+        margin-bottom: clamp(6px, 1.8vw, 10px) !important;
+      }
+
+      .project-end-nav .pnav-name {
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        font-weight: 700 !important;
+        line-height: 1.1 !important;
+        letter-spacing: -0.01em !important;
+        color: #000000 !important;
+      }
+
+      .project-end-nav .pnav-arrow-svg {
+        height: 16px !important;
+        margin-top: 8px !important;
+      }
+
+      /* 8. Schermata CONTACTS finale su Lucio: identica a Home ma invertita (Bianco su Nero) + effetto Bounce */
+      #lucio-contacts-section.project-contacts-drawer {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 54svh !important;
+        background-color: #000000 !important;
+        padding: 0 !important;
+        display: block !important;
+        transform: translate3d(0, var(--contacts-offset, 0px), 0);
+        will-change: transform;
+      }
+
+      #lucio-contacts-section .contacts-center-group,
+      #lucio-contacts-section .contacts-bottom-bar {
+        display: none !important;
+      }
+
+      #lucio-contacts-section .mobile-project-contacts {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 54svh;
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+        padding: clamp(34px, 9vw, 48px) clamp(14px, 4.1vw, 20px) clamp(20px, 5vw, 28px);
+        box-sizing: border-box;
+      }
+
+      .mobile-project-contacts .mobile-contacts-title,
+      .mobile-project-contacts .mobile-contacts-title span,
+      .mobile-project-contacts .mobile-contacts-emoji,
+      .mobile-project-contacts .mobile-contacts-link,
+      .mobile-project-contacts .mobile-contacts-time,
+      .mobile-project-contacts .mobile-contacts-time span {
+        color: #FFFFFF !important;
       }
 
       .about-scroll-content {
@@ -5557,6 +5926,7 @@
         <!-- Colonna Destra (7/10): Immagini di Prodotto a Scorrimento -->
         <div class="lucio-images-col">
           <div class="lucio-image-card" data-title="/ INTERACTION">
+            <div class="mobile-section-kicker" aria-hidden="true">/ INTERACTION</div>
             <!-- Descrizione ancorata a metà altezza della foto di riferimento -->
             <div class="lucio-card-side-desc">
               <div class="lucio-interaction-desc">
@@ -5570,12 +5940,13 @@
           </div>
 
           <div class="lucio-image-card" data-title="/ MECHANISM">
+            <div class="mobile-section-kicker" aria-hidden="true">/ MECHANISM</div>
             <div class="lucio-card-media">
               <img src="assets/images/Lucio_mechanism_1.jpg" alt="Lucio Mechanism Smoke Shell" />
             </div>
           </div>
 
-          <div class="lucio-image-card" data-title="/ MECHANISM">
+          <div class="lucio-image-card mobile-hide-card" data-title="/ MECHANISM">
             <!-- Descrizione ancorata a metà altezza della foto di riferimento -->
             <div class="lucio-card-side-desc has-proximity-fade">
               <div class="lucio-side-desc-heading">/ HOW DOES IT WORK?</div>
@@ -5591,18 +5962,21 @@
           </div>
 
           <div class="lucio-image-card" data-title="/ AFFORDANCE">
+            <div class="mobile-section-kicker" aria-hidden="true">/ AFFORDANCE</div>
             <div class="lucio-card-media">
               <img src="assets/images/Lucio_affordance.jpg" alt="Lucio Affordance" />
             </div>
           </div>
 
           <div class="lucio-image-card" data-title="/ INTERFACE">
+            <div class="mobile-section-kicker" aria-hidden="true">/ INTERFACE</div>
             <div class="lucio-card-media">
               <img src="assets/images/Lucio_interface_.jpg" alt="Lucio Interface" />
             </div>
           </div>
 
           <div class="lucio-image-card" data-title="/ CRUMB TRAY">
+            <div class="mobile-section-kicker" aria-hidden="true">/ CRUMB TRAY</div>
             <!-- Descrizione ancorata a metà altezza della foto di riferimento -->
             <div class="lucio-card-side-desc has-proximity-fade">
               <div class="lucio-side-desc-heading">/ WHAT ABOUT THE CRUMBS?</div>
@@ -5655,6 +6029,29 @@
 
       <!-- 5. Sezione Contacts del Progetto dal Fondo -->
       <div id="lucio-contacts-section" class="project-contacts-drawer">
+        <!-- Layout Contacts compatto Mobile (Bianco su Nero) -->
+        <div class="mobile-project-contacts" aria-label="Contacts">
+          <div class="mobile-contacts-header">
+            <h2 class="mobile-contacts-title">
+              <span>LET’S GET</span>
+              <span>IN TOUCH</span>
+            </h2>
+            <span class="mobile-contacts-emoji" aria-hidden="true">:)</span>
+          </div>
+
+          <div class="mobile-contacts-links">
+            <a href="https://www.linkedin.com/in/lorenzo-macaione-092885279/" target="_blank" rel="noopener" class="mobile-contacts-link">LINKEDIN</a>
+            <a href="https://www.instagram.com/lorenzomacaione_design/" target="_blank" rel="noopener" class="mobile-contacts-link">INSTAGRAM</a>
+            <a href="mailto:lorenzomacaio@gmail.com" class="mobile-contacts-link">MAIL</a>
+          </div>
+
+          <div class="mobile-contacts-footer">
+            <div class="mobile-contacts-time">
+              <span class="contacts-live-time-span">12:08</span> (CURRENTLY AVAILABLE)
+            </div>
+          </div>
+        </div>
+
         <div class="contacts-center-group">
           <div class="contacts-frame-wrapper">
             <div class="crocino crocino-tl"></div>
@@ -6900,13 +7297,16 @@
        MOBILE SHELL (VISIBILE SOLO SU VIEWPORT <= 1023px — ZERO IMPATTO SU PC)
        ======================================================================== -->
   <div id="mobile-shell" class="mobile-shell" aria-label="Mobile Portfolio">
-    <!-- Fixed Mobile Navbar (CONTACTS a sinistra, MENU a destra) -->
+    <!-- Fixed Mobile Navbar (CONTACTS a sinistra, MENU o WORKS a destra) -->
     <header id="mobile-navbar" class="mobile-navbar">
       <button type="button" id="mobile-nav-contacts" class="mobile-nav-btn mobile-nav-contacts">
         CONTACTS
       </button>
       <button type="button" id="mobile-nav-menu" class="mobile-nav-btn mobile-nav-menu">
         MENU
+      </button>
+      <button type="button" id="mobile-nav-works" class="mobile-nav-works-btn">
+        WORKS
       </button>
     </header>
 
