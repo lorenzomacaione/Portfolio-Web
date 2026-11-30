@@ -3980,7 +3980,7 @@ function initMobileShell() {
     projectScreenIds.forEach((screenId) => {
       const screenEl = document.getElementById(screenId);
       if (!screenEl) return;
-      const briefLines = screenEl.querySelectorAll('[class$="-brief-line"]');
+      const briefLines = screenEl.querySelectorAll('[class*="-brief-line"]');
       let wordIndex = 0;
       briefLines.forEach((lineEl) => {
         if (lineEl.dataset.mobileWordSplit === '1') return;
@@ -3992,13 +3992,57 @@ function initMobileShell() {
           const span = document.createElement('span');
           span.className = 'mobile-brief-word';
           span.textContent = word;
-          span.style.transitionDelay = `${(0.05 + wordIndex * 0.036).toFixed(3)}s`;
+          span.style.transitionDelay = `${(0.05 + wordIndex * 0.032).toFixed(3)}s`;
           lineEl.appendChild(span);
           wordIndex += 1;
         });
         lineEl.dataset.mobileWordSplit = '1';
       });
     });
+
+    // A.2) Osserva l'apertura di qualsiasi progetto (Home, Previous/Next, Archive) per far partire sempre l'animazione brief
+    const activeClassToScreen = {
+      'lucio-active': { screenId: 'lucio-screen', briefSel: '.lucio-brief-section' },
+      'dea-active': { screenId: 'dea-screen', briefSel: '.dea-brief-section' },
+      'utopia-active': { screenId: 'utopia-screen', briefSel: '.utopia-brief-section' },
+      'climbex-active': { screenId: 'climbex-screen', briefSel: '.climbex-brief-section' },
+      'nyo-active': { screenId: 'nyo-screen', briefSel: '.nyo-brief-section' }
+    };
+    let lastActiveProjCls = '';
+    let briefRevealTimer = null;
+
+    const handleProjectOpenMobile = () => {
+      const activeCls = Object.keys(activeClassToScreen).find((c) => document.body.classList.contains(c)) || '';
+      if (!activeCls || activeCls === lastActiveProjCls) {
+        lastActiveProjCls = activeCls;
+        return;
+      }
+      lastActiveProjCls = activeCls;
+      const cfg = activeClassToScreen[activeCls];
+      const screenEl = document.getElementById(cfg.screenId);
+      const briefEl = screenEl ? screenEl.querySelector(cfg.briefSel) : null;
+
+      document.body.classList.remove('project-nav-hidden');
+      if (briefRevealTimer) clearTimeout(briefRevealTimer);
+
+      if (briefEl) {
+        briefEl.classList.remove('is-revealed');
+        void briefEl.offsetWidth;
+      }
+
+      briefRevealTimer = setTimeout(() => {
+        if (!document.body.classList.contains(activeCls)) return;
+        if (briefEl) briefEl.classList.add('is-revealed');
+        if (screenEl) screenEl.dispatchEvent(new Event('scroll'));
+        if (window.syncProjectEndNavArrows) window.syncProjectEndNavArrows();
+      }, 150);
+    };
+
+    if (window.MutationObserver) {
+      const bodyObs = new MutationObserver(handleProjectOpenMobile);
+      bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+    handleProjectOpenMobile();
 
     // B) Inietta .mobile-section-kicker in DEA, UTOPIA, CLIMBEX (una volta per cambio sezione) + fade-in / fade-out
     const galleryScreenConfigs = [
