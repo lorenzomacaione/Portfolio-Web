@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FAFAFA" media="(max-width: 1023px)">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>LORENZO MACAIONE — INDUSTRIAL DESIGNER</title>
   <meta name="description" content="Portfolio of Lorenzo Macaione, Industrial Designer based in Milan. Specialized in product development, from concept to reality.">
 
@@ -4664,7 +4664,7 @@
       html, body {
         width: 100vw;
         overflow-x: hidden;
-        background-color: #FAFAFA;
+        background-color: #FFFFFF;
       }
 
       body.mobile-menu-open {
@@ -4677,7 +4677,7 @@
         width: 100vw;
         min-height: 100vh;
         min-height: 100svh;
-        background-color: #FAFAFA;
+        background-color: #FFFFFF;
       }
 
       /* Quando una schermata interna (Progetto / About / Archive) è attiva, nascondi il feed Home mobile ma mantieni la navbar mobile */
@@ -4698,7 +4698,7 @@
         left: 0;
         right: 0;
         z-index: 60;
-        padding: calc(env(safe-area-inset-top, 0px) + clamp(16px, 4.4vw, 22px)) clamp(14px, 4.1vw, 20px) clamp(12px, 3vw, 18px);
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px);
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
@@ -4731,7 +4731,7 @@
         width: 100vw;
         display: flex;
         flex-direction: column;
-        background-color: #000000;
+        background-color: #FFFFFF;
       }
 
       /* 1. Prima schermata di apertura (Reference 1) — altezza statica 100svh per evitare reflow/lag su iOS Safari */
@@ -4754,6 +4754,8 @@
         height: 100%;
         object-fit: cover;
         object-position: center bottom !important;
+        transform: scale(1.14);
+        transform-origin: center bottom;
         display: block;
       }
 
@@ -4867,6 +4869,8 @@
         height: 100%;
         object-fit: cover;
         object-position: center bottom !important;
+        transform: scale(1.14);
+        transform-origin: center bottom;
         display: block;
         opacity: 0.44;
         pointer-events: none;
@@ -4878,7 +4882,7 @@
         left: 0;
         right: 0;
         z-index: 3;
-        padding: calc(env(safe-area-inset-top, 0px) + clamp(16px, 4.4vw, 22px)) clamp(14px, 4.1vw, 20px) clamp(12px, 3vw, 18px);
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px);
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
@@ -4973,6 +4977,128 @@
 
       .mobile-menu-bio div {
         font-weight: 700 !important;
+      }
+
+      /* 4. Schermata CONTACTS finale dopo NYO (Sfondo bianco totale, testo nero su bianco) */
+      .mobile-contacts-section {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: clamp(20px, 5vw, 28px) clamp(16px, 4.5vw, 24px);
+        box-sizing: border-box;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .mobile-contacts-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(26px, 5vh, 40px);
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .mobile-contacts-frame {
+        position: relative;
+        padding: clamp(22px, 5.5vw, 30px) clamp(24px, 6.5vw, 36px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .mobile-contacts-frame .crocino-tl {
+        border-top: 1.5px solid #000000 !important;
+        border-left: 1.5px solid #000000 !important;
+      }
+
+      .mobile-contacts-frame .crocino-tr {
+        border-top: 1.5px solid #000000 !important;
+        border-right: 1.5px solid #000000 !important;
+      }
+
+      .mobile-contacts-frame .crocino-bl {
+        border-bottom: 1.5px solid #000000 !important;
+        border-left: 1.5px solid #000000 !important;
+      }
+
+      .mobile-contacts-frame .crocino-br {
+        border-bottom: 1.5px solid #000000 !important;
+        border-right: 1.5px solid #000000 !important;
+      }
+
+      .mobile-contacts-title {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(20px, 5.8vw, 28px) !important;
+        font-weight: 700 !important;
+        line-height: 1.1 !important;
+        letter-spacing: -0.01em !important;
+        color: #000000 !important;
+        text-transform: uppercase !important;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .mobile-contacts-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(22px, 7vw, 36px);
+        width: 100%;
+      }
+
+      .mobile-contacts-link {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(12px, 3.4vw, 14px) !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em !important;
+        color: #000000 !important;
+        text-decoration: underline !important;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1.5px;
+        text-decoration-color: rgba(0, 0, 0, 0.35) !important;
+      }
+
+      .mobile-contacts-bottom {
+        position: absolute;
+        left: clamp(14px, 4.1vw, 20px);
+        right: clamp(14px, 4.1vw, 20px);
+        bottom: clamp(18px, 4.5vw, 24px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+      }
+
+      .mobile-contacts-bottom-row {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mobile-contacts-meta {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(10px, 2.7vw, 12px) !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.02em !important;
+        color: #000000 !important;
+        text-transform: uppercase !important;
+        line-height: 1.2 !important;
+      }
+
+      .mobile-contacts-meta .contacts-availability-status {
+        color: #666666 !important;
       }
 
       .about-scroll-content {
@@ -6861,6 +6987,35 @@
       <section class="mobile-project-slide" data-mobile-project="5">
         <img src="assets/images/NYO_cover.jpg" alt="NYO" class="mobile-project-img" />
         <h2 class="mobile-project-title">NYO</h2>
+      </section>
+
+      <!-- 3. Schermata CONTACTS finale (sfondo bianco totale, scritta nero su bianco) -->
+      <section id="mobile-contacts-section" class="mobile-contacts-section" aria-label="Contacts">
+        <div class="mobile-contacts-center">
+          <div class="mobile-contacts-frame">
+            <div class="crocino crocino-tl"></div>
+            <div class="crocino crocino-tr"></div>
+            <div class="crocino crocino-bl"></div>
+            <div class="crocino crocino-br"></div>
+            <h2 class="mobile-contacts-title">LET’S GET IN TOUCH !</h2>
+          </div>
+
+          <div class="mobile-contacts-links">
+            <a href="https://www.linkedin.com/in/lorenzo-macaione-092885279/" target="_blank" rel="noopener" class="mobile-contacts-link">LINKEDIN</a>
+            <a href="mailto:lorenzomacaio@gmail.com" class="mobile-contacts-link">MAIL</a>
+            <a href="https://www.instagram.com/lorenzomacaione_design/" target="_blank" rel="noopener" class="mobile-contacts-link">INSTAGRAM</a>
+          </div>
+        </div>
+
+        <div class="mobile-contacts-bottom">
+          <div class="mobile-contacts-meta">
+            MILAN <span class="contacts-live-time-span">11:35</span>, <span class="contacts-availability-status">(CURRENTLY AVAILABLE)</span>
+          </div>
+          <div class="mobile-contacts-bottom-row">
+            <span class="mobile-contacts-meta">PORTFOLIO 2026</span>
+            <span class="mobile-contacts-meta">INDUSTRIAL DESIGNER</span>
+          </div>
+        </div>
       </section>
     </main>
   </div>

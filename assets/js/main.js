@@ -1304,12 +1304,14 @@ function initInfiniteScroll() {
   // Supporto Touch / Trackpad Drag Gestures con passaggio fluido e senza snap
   let touchStartY = 0;
   window.addEventListener('touchstart', (e) => {
+    if (window.innerWidth <= 1023) return;
     if (e.touches && e.touches[0]) {
       touchStartY = e.touches[0].clientY;
     }
   }, { passive: true });
 
   window.addEventListener('touchmove', (e) => {
+    if (window.innerWidth <= 1023) return;
     if (isAnyModalOpen()) return;
     if (isAboutScreenActive) return;
     if (document.body.classList.contains('lucio-active') || document.body.classList.contains('dea-active') || document.body.classList.contains('utopia-active') || document.body.classList.contains('climbex-active') || document.body.classList.contains('nyo-active')) return;
@@ -3992,7 +3994,18 @@ function initMobileShell() {
       }
     }
 
-    if (typeof window.goToContactsSection === 'function') {
+    if (document.body.classList.contains('about-active') && typeof window.goToContactsSection === 'function') {
+      window.goToContactsSection(false);
+      return;
+    }
+
+    closeAllActiveOverlays();
+    const mobileContacts = document.getElementById('mobile-contacts-section');
+    if (mobileContacts) {
+      requestAnimationFrame(() => {
+        mobileContacts.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    } else if (typeof window.goToContactsSection === 'function') {
       window.goToContactsSection(false);
     }
   }
