@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta id="mobile-theme-color" name="theme-color" content="#FAFAFA" media="(max-width: 1023px)">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" as="image" href="assets/images/hero_cover_compr_mobile2.jpg" media="(max-width: 1023px)" fetchpriority="high">
   <title>LORENZO MACAIONE — INDUSTRIAL DESIGNER</title>
   <meta name="description" content="Portfolio of Lorenzo Macaione, Industrial Designer based in Milan. Specialized in product development, from concept to reality.">
 
@@ -4649,6 +4650,8 @@
        MOBILE SHELL (HIDDEN ON PC >= 1024px — ZERO IMPACT ON DESKTOP)
        ======================================================================== */
     .mobile-shell,
+    .mobile-navbar,
+    .mobile-menu-overlay,
     .mobile-section-kicker,
     .mobile-project-contacts {
       display: none !important;
@@ -4696,15 +4699,15 @@
         display: none !important;
       }
 
-      /* Fixed Mobile Navbar (CONTACTS a sinistra, MENU a destra) */
+      /* Fixed Mobile Navbar (CONTACTS a sinistra, MENU o WORKS a destra — sempre sopra progetti e home) */
       .mobile-navbar {
+        display: flex !important;
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
-        z-index: 60;
+        z-index: 110;
         padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px);
-        display: flex;
         justify-content: space-between;
         align-items: flex-start;
         pointer-events: none;
@@ -4893,9 +4896,10 @@
 
       /* 3. Mobile Menu Overlay (Reference 2) con entrata sequenziale dinamica */
       .mobile-menu-overlay {
+        display: block !important;
         position: fixed;
         inset: 0;
-        z-index: 70;
+        z-index: 120;
         background-color: #FAFAFA;
         opacity: 0;
         visibility: hidden;
@@ -5030,7 +5034,7 @@
         --contacts-offset: 0px;
         position: relative;
         width: 100%;
-        min-height: 54%;
+        min-height: 50%;
         background-color: #FFFFFF !important;
         color: #000000 !important;
         display: flex;
@@ -5040,6 +5044,9 @@
         box-sizing: border-box;
         flex-shrink: 0;
         overflow: hidden;
+      }
+
+      .mobile-contacts-section > * {
         transform: translate3d(0, var(--contacts-offset, 0px), 0);
         will-change: transform;
       }
@@ -5166,6 +5173,9 @@
 
       #lucio-screen .lucio-brief-line {
         display: inline !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
         font-weight: 700 !important;
       }
 
@@ -5173,7 +5183,22 @@
         content: ' ';
       }
 
-      /* 3. Informazioni progettuali: valori come navbar (Regular 400), titoletti grigi Medium (500) */
+      #lucio-screen .mobile-brief-word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+        margin-right: 0.26em;
+        font-weight: 700 !important;
+      }
+
+      #lucio-screen .lucio-brief-section.is-revealed .mobile-brief-word {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* 3. Informazioni progettuali: valori come navbar (Regular 400), titoletti grigi Bold (700) */
       #lucio-screen .lucio-project-info {
         gap: clamp(20px, 5.5vw, 28px) !important;
       }
@@ -5184,7 +5209,7 @@
 
       #lucio-screen .lucio-info-label {
         font-size: clamp(13px, 3.6vw, 15.5px) !important;
-        font-weight: 500 !important;
+        font-weight: 700 !important;
         line-height: 1.25 !important;
         letter-spacing: 0.015em !important;
         color: #888888 !important;
@@ -5196,7 +5221,7 @@
         position: static !important;
         display: inline !important;
         margin-right: 0.28em !important;
-        font-weight: 500 !important;
+        font-weight: 700 !important;
         color: #888888 !important;
       }
 
@@ -5285,26 +5310,27 @@
         padding: 0 !important;
       }
 
-      /* Nasconde su mobile LUCIO_mechanism + "/ HOW DOES IT WORK?" */
-      #lucio-screen .mobile-hide-card {
+      /* Nasconde su mobile LUCIO_mechanism + "/ HOW DOES IT WORK?" e il testo grande di CRUMB TRAY */
+      #lucio-screen .mobile-hide-card,
+      #lucio-screen .mobile-hide-desc {
         display: none !important;
       }
 
-      /* Titoletto sezione in alto a sinistra sopra l'immagine con fade-in/fade-out */
+      /* Titoletto sezione in alto a sinistra sopra l'immagine in Bold (700) con fade-in/fade-out */
       #lucio-screen .mobile-section-kicker {
         display: block !important;
         order: 1;
         padding: 0 clamp(14px, 4.1vw, 20px) clamp(10px, 2.8vw, 14px);
         font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
         font-size: clamp(13px, 3.6vw, 15.5px) !important;
-        font-weight: 500 !important;
+        font-weight: 700 !important;
         line-height: 1.2 !important;
         letter-spacing: 0.015em !important;
         color: #888888 !important;
         text-transform: uppercase !important;
         opacity: 0;
         transform: translateY(6px);
-        transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       #lucio-screen .lucio-image-card.is-mobile-active .mobile-section-kicker {
@@ -5397,7 +5423,7 @@
 
       .project-end-nav .pnav-kicker {
         font-size: clamp(13px, 3.6vw, 15.5px) !important;
-        font-weight: 500 !important;
+        font-weight: 700 !important;
         line-height: 1.2 !important;
         letter-spacing: 0.015em !important;
         color: #888888 !important;
@@ -5419,14 +5445,19 @@
 
       /* 8. Schermata CONTACTS finale su Lucio: identica a Home ma invertita (Bianco su Nero) + effetto Bounce */
       #lucio-contacts-section.project-contacts-drawer {
+        --contacts-offset: 0px;
         width: 100% !important;
         height: auto !important;
-        min-height: 54svh !important;
+        min-height: 50svh !important;
         background-color: #000000 !important;
         padding: 0 !important;
         display: block !important;
-        transform: translate3d(0, var(--contacts-offset, 0px), 0);
-        will-change: transform;
+        overflow: hidden !important;
+      }
+
+      #lucio-contacts-section.project-contacts-drawer::before {
+        display: none !important;
+        content: none !important;
       }
 
       #lucio-contacts-section .contacts-center-group,
@@ -5435,15 +5466,22 @@
       }
 
       #lucio-contacts-section .mobile-project-contacts {
+        position: relative;
+        z-index: 2;
         display: flex !important;
         flex-direction: column;
         justify-content: space-between;
         width: 100%;
-        min-height: 54svh;
+        min-height: 50svh;
         background-color: #000000 !important;
         color: #FFFFFF !important;
         padding: clamp(34px, 9vw, 48px) clamp(14px, 4.1vw, 20px) clamp(20px, 5vw, 28px);
         box-sizing: border-box;
+      }
+
+      #lucio-contacts-section .mobile-project-contacts > * {
+        transform: translate3d(0, var(--contacts-offset, 0px), 0);
+        will-change: transform;
       }
 
       .mobile-project-contacts .mobile-contacts-title,
@@ -5606,35 +5644,35 @@
     <!-- ==================== CICLO 1 (BUFFER SUPERIORE) ==================== -->
     <article class="project-card" data-project-id="1">
       <div class="project-media-wrap">
-        <img src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" />
+        <img loading="lazy" decoding="async" src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" />
       </div>
       <h2 class="project-title diff-text">LUCIO</h2>
     </article>
 
     <article class="project-card" data-project-id="2">
       <div class="project-media-wrap">
-        <img src="assets/images/Project2_Dea_compr.jpg" alt="DEA" />
+        <img loading="lazy" decoding="async" src="assets/images/Project2_Dea_compr.jpg" alt="DEA" />
       </div>
       <h2 class="project-title diff-text">DEA</h2>
     </article>
 
     <article class="project-card" data-project-id="3">
       <div class="project-media-wrap">
-        <img src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" />
+        <img loading="lazy" decoding="async" src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" />
       </div>
       <h2 class="project-title diff-text">UTOPIA</h2>
     </article>
 
     <article class="project-card" data-project-id="4">
       <div class="project-media-wrap">
-        <img src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" />
+        <img loading="lazy" decoding="async" src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" />
       </div>
       <h2 class="project-title diff-text">CLIMBEX</h2>
     </article>
 
     <article class="project-card" data-project-id="5">
       <div class="project-media-wrap">
-        <img src="assets/images/NYO_cover.jpg" alt="NYO" />
+        <img loading="lazy" decoding="async" src="assets/images/NYO_cover.jpg" alt="NYO" />
       </div>
       <div class="project-title-group diff-text">
         <h2 class="project-title">NYO</h2>
@@ -5645,35 +5683,35 @@
     <!-- ==================== CICLO 2 (CICLO PRIMARIO ATTIVO) ==================== -->
     <article class="project-card" data-project-id="1">
       <div class="project-media-wrap">
-        <img src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" />
+        <img loading="lazy" decoding="async" src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" />
       </div>
       <h2 class="project-title diff-text">LUCIO</h2>
     </article>
 
     <article class="project-card" data-project-id="2">
       <div class="project-media-wrap">
-        <img src="assets/images/Project2_Dea_compr.jpg" alt="DEA" />
+        <img loading="lazy" decoding="async" src="assets/images/Project2_Dea_compr.jpg" alt="DEA" />
       </div>
       <h2 class="project-title diff-text">DEA</h2>
     </article>
 
     <article class="project-card" data-project-id="3">
       <div class="project-media-wrap">
-        <img src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" />
+        <img loading="lazy" decoding="async" src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" />
       </div>
       <h2 class="project-title diff-text">UTOPIA</h2>
     </article>
 
     <article class="project-card" data-project-id="4">
       <div class="project-media-wrap">
-        <img src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" />
+        <img loading="lazy" decoding="async" src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" />
       </div>
       <h2 class="project-title diff-text">CLIMBEX</h2>
     </article>
 
     <article class="project-card" data-project-id="5">
       <div class="project-media-wrap">
-        <img src="assets/images/NYO_cover.jpg" alt="NYO" />
+        <img loading="lazy" decoding="async" src="assets/images/NYO_cover.jpg" alt="NYO" />
       </div>
       <div class="project-title-group diff-text">
         <h2 class="project-title">NYO</h2>
@@ -5684,35 +5722,35 @@
     <!-- ==================== CICLO 3 (BUFFER INFERIORE) ==================== -->
     <article class="project-card" data-project-id="1">
       <div class="project-media-wrap">
-        <img src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" />
+        <img loading="lazy" decoding="async" src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" />
       </div>
       <h2 class="project-title diff-text">LUCIO</h2>
     </article>
 
     <article class="project-card" data-project-id="2">
       <div class="project-media-wrap">
-        <img src="assets/images/Project2_Dea_compr.jpg" alt="DEA" />
+        <img loading="lazy" decoding="async" src="assets/images/Project2_Dea_compr.jpg" alt="DEA" />
       </div>
       <h2 class="project-title diff-text">DEA</h2>
     </article>
 
     <article class="project-card" data-project-id="3">
       <div class="project-media-wrap">
-        <img src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" />
+        <img loading="lazy" decoding="async" src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" />
       </div>
       <h2 class="project-title diff-text">UTOPIA</h2>
     </article>
 
     <article class="project-card" data-project-id="4">
       <div class="project-media-wrap">
-        <img src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" />
+        <img loading="lazy" decoding="async" src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" />
       </div>
       <h2 class="project-title diff-text">CLIMBEX</h2>
     </article>
 
     <article class="project-card" data-project-id="5">
       <div class="project-media-wrap">
-        <img src="assets/images/NYO_cover.jpg" alt="NYO" />
+        <img loading="lazy" decoding="async" src="assets/images/NYO_cover.jpg" alt="NYO" />
       </div>
       <div class="project-title-group diff-text">
         <h2 class="project-title">NYO</h2>
@@ -5753,8 +5791,8 @@
           </div>
         </header>
         <div class="archive-media-box">
-          <img src="assets/images/LUCIO4_toast.jpg" alt="Lucio Toaster" class="archive-img archive-img-lucio-toast is-active" />
-          <img src="assets/images/LUCIO1.jpg" alt="Lucio Sculpture" class="archive-img archive-img-lucio-1" />
+          <img loading="lazy" decoding="async" src="assets/images/LUCIO4_toast.jpg" alt="Lucio Toaster" class="archive-img archive-img-lucio-toast is-active" />
+          <img loading="lazy" decoding="async" src="assets/images/LUCIO1.jpg" alt="Lucio Sculpture" class="archive-img archive-img-lucio-1" />
         </div>
       </article>
 
@@ -5771,8 +5809,8 @@
           </div>
         </header>
         <div class="archive-media-box">
-          <img src="assets/images/DEA_light.jpg" alt="Dea Kitchen Hood" class="archive-img archive-img-dea-light is-active" />
-          <img src="assets/images/DEA_shoot_edit.jpg" alt="Dea Hood Detail" class="archive-img archive-img-dea-shoot" />
+          <img loading="lazy" decoding="async" src="assets/images/DEA_light.jpg" alt="Dea Kitchen Hood" class="archive-img archive-img-dea-light is-active" />
+          <img loading="lazy" decoding="async" src="assets/images/DEA_shoot_edit.jpg" alt="Dea Hood Detail" class="archive-img archive-img-dea-shoot" />
         </div>
       </article>
 
@@ -5789,8 +5827,8 @@
           </div>
         </header>
         <div class="archive-media-box">
-          <img src="assets/images/UTOPIA1_edited.jpg" alt="Utopia Folding Bike" class="archive-img archive-img-utopia-1 is-active" />
-          <img src="assets/images/UTOPIA4_edit.jpg" alt="Utopia Studio View" class="archive-img archive-img-utopia-4" />
+          <img loading="lazy" decoding="async" src="assets/images/UTOPIA1_edited.jpg" alt="Utopia Folding Bike" class="archive-img archive-img-utopia-1 is-active" />
+          <img loading="lazy" decoding="async" src="assets/images/UTOPIA4_edit.jpg" alt="Utopia Studio View" class="archive-img archive-img-utopia-4" />
         </div>
       </article>
 
@@ -5807,8 +5845,8 @@
           </div>
         </header>
         <div class="archive-media-box">
-          <img src="assets/images/Project4_Climbex_compr.jpg" alt="Climbex Climbing Shoes" class="archive-img archive-img-climbex-1 is-active" />
-          <img src="assets/images/Climbex_concept.jpg" alt="Climbex Concept" class="archive-img archive-img-climbex-2" />
+          <img loading="lazy" decoding="async" src="assets/images/Project4_Climbex_compr.jpg" alt="Climbex Climbing Shoes" class="archive-img archive-img-climbex-1 is-active" />
+          <img loading="lazy" decoding="async" src="assets/images/Climbex_concept.jpg" alt="Climbex Concept" class="archive-img archive-img-climbex-2" />
         </div>
       </article>
 
@@ -5825,8 +5863,8 @@
           </div>
         </header>
         <div class="archive-media-box">
-          <img src="assets/images/NYO_cover.jpg" alt="Nyo Water Scooter" class="archive-img archive-img-nyo-1 is-active" />
-          <img src="assets/images/nyo_confidential.jpg" alt="Nyo Confidential" class="archive-img archive-img-nyo-2" />
+          <img loading="lazy" decoding="async" src="assets/images/NYO_cover.jpg" alt="Nyo Water Scooter" class="archive-img archive-img-nyo-1 is-active" />
+          <img loading="lazy" decoding="async" src="assets/images/nyo_confidential.jpg" alt="Nyo Confidential" class="archive-img archive-img-nyo-2" />
           <div class="archive-nyo-overlay" aria-hidden="true">
             <span class="archive-nyo-confidential">CONFIDENTIAL CONTENT</span>
           </div>
@@ -5854,7 +5892,7 @@
 
       <!-- 1. Hero Fullscreen Cover -->
       <div class="lucio-hero-fullscreen">
-        <img src="assets/images/LUCIO_novo.jpg" alt="Lucio Toaster Hero Cover" class="lucio-hero-img" />
+        <img loading="lazy" decoding="async" src="assets/images/LUCIO_novo.jpg" alt="Lucio Toaster Hero Cover" class="lucio-hero-img" />
       </div>
 
       <!-- 2. Brief Section (Canvas Bianco) -->
@@ -5891,7 +5929,7 @@
 
       <!-- 2.1 Render di Apertura Full-width: LUCIO4_toast -->
       <div class="lucio-toast-fullscreen">
-        <img src="assets/images/LUCIO4_toast.jpg" alt="Lucio Toaster In Action" class="lucio-toast-img" />
+        <img loading="lazy" decoding="async" src="assets/images/LUCIO4_toast.jpg" alt="Lucio Toaster In Action" class="lucio-toast-img" />
       </div>
 
       <!-- 2.2 Sezione Editoriale: LUCIO 1 + "DESIGNED AS A PIECE OF FURNITURE" -->
@@ -5916,7 +5954,7 @@
         </div>
         <div class="lucio-furniture-images-col">
           <div class="lucio-furniture-card">
-            <img src="assets/images/LUCIO1.jpg" alt="Lucio — Like a piece of furniture" />
+            <img loading="lazy" decoding="async" src="assets/images/LUCIO1.jpg" alt="Lucio — Like a piece of furniture" />
           </div>
         </div>
       </div>
@@ -5935,14 +5973,14 @@
               </div>
             </div>
             <div class="lucio-card-media">
-              <img src="assets/images/Lucio_interaction.jpg" alt="Lucio Interaction" />
+              <img loading="lazy" decoding="async" src="assets/images/Lucio_interaction.jpg" alt="Lucio Interaction" />
             </div>
           </div>
 
           <div class="lucio-image-card" data-title="/ MECHANISM">
             <div class="mobile-section-kicker" aria-hidden="true">/ MECHANISM</div>
             <div class="lucio-card-media">
-              <img src="assets/images/Lucio_mechanism_1.jpg" alt="Lucio Mechanism Smoke Shell" />
+              <img loading="lazy" decoding="async" src="assets/images/Lucio_mechanism_1.jpg" alt="Lucio Mechanism Smoke Shell" />
             </div>
           </div>
 
@@ -5957,28 +5995,28 @@
               </div>
             </div>
             <div class="lucio-card-media">
-              <img src="assets/images/Lucio_mechanism.jpg" alt="Lucio Mechanism" />
+              <img loading="lazy" decoding="async" src="assets/images/Lucio_mechanism.jpg" alt="Lucio Mechanism" />
             </div>
           </div>
 
           <div class="lucio-image-card" data-title="/ AFFORDANCE">
             <div class="mobile-section-kicker" aria-hidden="true">/ AFFORDANCE</div>
             <div class="lucio-card-media">
-              <img src="assets/images/Lucio_affordance.jpg" alt="Lucio Affordance" />
+              <img loading="lazy" decoding="async" src="assets/images/Lucio_affordance.jpg" alt="Lucio Affordance" />
             </div>
           </div>
 
           <div class="lucio-image-card" data-title="/ INTERFACE">
             <div class="mobile-section-kicker" aria-hidden="true">/ INTERFACE</div>
             <div class="lucio-card-media">
-              <img src="assets/images/Lucio_interface_.jpg" alt="Lucio Interface" />
+              <img loading="lazy" decoding="async" src="assets/images/Lucio_interface_.jpg" alt="Lucio Interface" />
             </div>
           </div>
 
           <div class="lucio-image-card" data-title="/ CRUMB TRAY">
             <div class="mobile-section-kicker" aria-hidden="true">/ CRUMB TRAY</div>
             <!-- Descrizione ancorata a metà altezza della foto di riferimento -->
-            <div class="lucio-card-side-desc has-proximity-fade">
+            <div class="lucio-card-side-desc has-proximity-fade mobile-hide-desc">
               <div class="lucio-side-desc-heading">/ WHAT ABOUT THE CRUMBS?</div>
               <div class="lucio-side-desc-body desc-proximity-fade">
                 <p>CRUMBS ARE COLLECTED IN A DEDICATED TRAY LOCATED BEHIND THE TOASTER.</p>
@@ -5986,7 +6024,7 @@
               </div>
             </div>
             <div class="lucio-card-media">
-              <img src="assets/images/Lucio_crumbtray_.jpg" alt="Lucio Crumb Tray" />
+              <img loading="lazy" decoding="async" src="assets/images/Lucio_crumbtray_.jpg" alt="Lucio Crumb Tray" />
             </div>
           </div>
         </div>
@@ -5999,7 +6037,7 @@
 
       <!-- 4. Immagine Finale a Tutta Larghezza -->
       <div class="lucio-final-fullscreen">
-        <img src="assets/images/Lucio_end_.jpg" alt="Lucio Toaster Final View" class="lucio-final-img" />
+        <img loading="lazy" decoding="async" src="assets/images/Lucio_end_.jpg" alt="Lucio Toaster Final View" class="lucio-final-img" />
       </div>
 
       <!-- 4.5 Navigazione Progetto Precedente / Successivo -->
@@ -6086,7 +6124,7 @@
 
       <!-- 1. Hero Fullscreen Cover -->
       <div class="dea-hero-fullscreen">
-        <img src="assets/images/DEA_light.jpg" alt="Dea Kitchen Hood Hero Cover" class="dea-hero-img" />
+        <img loading="lazy" decoding="async" src="assets/images/DEA_light.jpg" alt="Dea Kitchen Hood Hero Cover" class="dea-hero-img" />
       </div>
 
       <!-- 2. Brief & Project Info Section (Canvas Bianco) -->
@@ -6126,7 +6164,7 @@
 
       <!-- 2.1 Render di Apertura Full-width: DEA_lied_edit -->
       <div class="dea-lied-fullscreen">
-        <img src="assets/images/DEA_lied_edit.jpg" alt="Dea Kitchen Hood In Context" class="dea-lied-img" />
+        <img loading="lazy" decoding="async" src="assets/images/DEA_lied_edit.jpg" alt="Dea Kitchen Hood In Context" class="dea-lied-img" />
       </div>
 
       <!-- 2.2 Sezione Editoriale: DEA_shoot_edit + "COMPLEXITY HIDDEN BEHIND A SCULPTURAL VOLUME" -->
@@ -6151,7 +6189,7 @@
         </div>
         <div class="dea-furniture-images-col">
           <div class="dea-furniture-card">
-            <img src="assets/images/DEA_shoot_edit.jpg" alt="Dea - Shoot" />
+            <img loading="lazy" decoding="async" src="assets/images/DEA_shoot_edit.jpg" alt="Dea - Shoot" />
           </div>
         </div>
       </div>
@@ -6162,25 +6200,25 @@
         <div class="dea-images-col">
           <div class="dea-image-card" data-title="/ AFFORDANCE">
             <div class="dea-card-media">
-              <img src="assets/images/Dea_affordance_nuovo.jpg" alt="Dea Affordance" />
+              <img loading="lazy" decoding="async" src="assets/images/Dea_affordance_nuovo.jpg" alt="Dea Affordance" />
             </div>
           </div>
 
           <div class="dea-image-card" data-title="/ STORAGE SPACE">
             <div class="dea-card-media">
-              <img src="assets/images/Dea_storagespace_nuovo.jpg" alt="Dea Storage Space" />
+              <img loading="lazy" decoding="async" src="assets/images/Dea_storagespace_nuovo.jpg" alt="Dea Storage Space" />
             </div>
           </div>
 
           <div class="dea-image-card" data-title="/ STORAGE SPACE">
             <div class="dea-card-media">
-              <img src="assets/images/Dea_Storagespace2.jpg" alt="Dea Storage Space 2" />
+              <img loading="lazy" decoding="async" src="assets/images/Dea_Storagespace2.jpg" alt="Dea Storage Space 2" />
             </div>
           </div>
 
           <div class="dea-image-card" data-title="/ ON_OFF CONFIGURATION">
             <div class="dea-card-media">
-              <img src="assets/images/Dea_openclosed2.jpg" alt="Dea On_Off Configuration" />
+              <img loading="lazy" decoding="async" src="assets/images/Dea_openclosed2.jpg" alt="Dea On_Off Configuration" />
             </div>
           </div>
 
@@ -6192,13 +6230,13 @@
               </div>
             </div>
             <div class="dea-card-media">
-              <img src="assets/images/Dea_perimetralextrction.jpg" alt="Dea Perimetral Extraction" />
+              <img loading="lazy" decoding="async" src="assets/images/Dea_perimetralextrction.jpg" alt="Dea Perimetral Extraction" />
             </div>
           </div>
 
           <div class="dea-image-card" data-title="/ MAINTENANCE">
             <div class="dea-card-media">
-              <img src="assets/images/DAE_maintenance_nuovo.jpg" alt="Dea Maintenance" />
+              <img loading="lazy" decoding="async" src="assets/images/DAE_maintenance_nuovo.jpg" alt="Dea Maintenance" />
             </div>
           </div>
 
@@ -6263,11 +6301,11 @@
 
       <!-- 3. Immagini Finali a Tutta Larghezza (Full Screen) -->
       <div class="dea-final-fullscreen">
-        <img src="assets/images/Dea_components.jpg" alt="Dea Components Fullscreen" class="dea-final-img" />
+        <img loading="lazy" decoding="async" src="assets/images/Dea_components.jpg" alt="Dea Components Fullscreen" class="dea-final-img" />
       </div>
 
       <div class="dea-final-fullscreen">
-        <img src="assets/images/Dea_end.jpg" alt="Dea Final View Fullscreen" class="dea-final-img" />
+        <img loading="lazy" decoding="async" src="assets/images/Dea_end.jpg" alt="Dea Final View Fullscreen" class="dea-final-img" />
       </div>
 
       <!-- 3.5 Navigazione Progetto Precedente / Successivo -->
@@ -6331,7 +6369,7 @@
 
       <!-- 1. Hero Fullscreen Cover -->
       <div class="utopia-hero-fullscreen">
-        <img src="assets/images/UTOPIA1_edited.jpg" alt="Utopia Folding Bicycle Hero Cover" class="utopia-hero-img" />
+        <img loading="lazy" decoding="async" src="assets/images/UTOPIA1_edited.jpg" alt="Utopia Folding Bicycle Hero Cover" class="utopia-hero-img" />
       </div>
 
       <!-- 2. Brief & Project Info Section (Canvas Bianco) -->
@@ -6364,7 +6402,7 @@
 
       <!-- 2.1 Foto a Tutta Ampiezza Schermo: UTOPIA2_edit -->
       <div class="utopia-tied-fullscreen">
-        <img src="assets/images/UTOPIA2_edit.jpg" alt="Utopia Folding Bicycle Macro View" class="utopia-tied-img" />
+        <img loading="lazy" decoding="async" src="assets/images/UTOPIA2_edit.jpg" alt="Utopia Folding Bicycle Macro View" class="utopia-tied-img" />
       </div>
 
       <!-- 2.2 Sezione Editoriale: UTOPIA4_edit + REDEFINE THE URBAN COMMUTE -->
@@ -6385,7 +6423,7 @@
         </div>
         <div class="utopia-furniture-images-col">
           <div class="utopia-furniture-card">
-            <img src="assets/images/UTOPIA4_edit.jpg" alt="Utopia Urban Commuting Concept" />
+            <img loading="lazy" decoding="async" src="assets/images/UTOPIA4_edit.jpg" alt="Utopia Urban Commuting Concept" />
           </div>
         </div>
       </div>
@@ -6398,14 +6436,14 @@
           <!-- 1. / SKETCHES (Full Screen) -->
           <div class="utopia-image-card utopia-card-fullscreen" data-title="/ SKETCHES">
             <div class="utopia-card-media">
-              <img src="assets/images/Utopia_sketches.jpg" alt="Utopia Sketches" />
+              <img loading="lazy" decoding="async" src="assets/images/Utopia_sketches.jpg" alt="Utopia Sketches" />
             </div>
           </div>
 
           <!-- 2. / CONTEXT AND TARGET (Colonna Destra 70vw) -->
           <div class="utopia-image-card" data-title="/ CONTEXT AND TARGET">
             <div class="utopia-card-media utopia-ct-media">
-              <img src="assets/images/UTOPIA4_edit_reproportioned.jpg" alt="Utopia Context and Target" />
+              <img loading="lazy" decoding="async" src="assets/images/UTOPIA4_edit_reproportioned.jpg" alt="Utopia Context and Target" />
               <div class="utopia-ct-overlay">
                 <div class="utopia-ct-group">
                   <div class="utopia-ct-heading has-slash"><span class="utopia-ct-slash">/</span>CONTEXT</div>
@@ -6434,15 +6472,15 @@
             <!-- 1. Flying Orthogonal Image (Starts centered on screen, fades in, then glides down to dock) -->
             <div class="utopia-tech-flying-ortho">
               <span class="utopia-tech-bgword" aria-hidden="true">UTOPIA</span>
-              <img src="assets/images/Utopia_orthogonal.png" alt="Utopia Orthogonal Projections" class="utopia-tech-flying-img" />
+              <img loading="lazy" decoding="async" src="assets/images/Utopia_orthogonal.png" alt="Utopia Orthogonal Projections" class="utopia-tech-flying-img" />
             </div>
 
             <!-- 2. Composite Technology Card (Positioned in 70vw right column, rises from below) -->
             <div class="utopia-tech-composite">
               <div class="utopia-tech-media-wrap">
-                <img src="assets/images/Utopia_technology.jpg" alt="Utopia Technology Details" class="utopia-tech-base-img" />
+                <img loading="lazy" decoding="async" src="assets/images/Utopia_technology.jpg" alt="Utopia Technology Details" class="utopia-tech-base-img" />
                 <div class="utopia-tech-ortho-dock">
-                  <img src="assets/images/Utopia_orthogonal.png" alt="Utopia Orthogonal Projections" class="utopia-tech-docked-img" />
+                  <img loading="lazy" decoding="async" src="assets/images/Utopia_orthogonal.png" alt="Utopia Orthogonal Projections" class="utopia-tech-docked-img" />
                 </div>
 
                 <!-- Etichette e quote: visibili a priori sull'immagine -->
@@ -6472,21 +6510,21 @@
               </div>
             </div>
             <div class="utopia-card-media">
-              <img src="assets/images/Utopia_mechanism2.jpg" alt="Utopia Folding Mechanism" />
+              <img loading="lazy" decoding="async" src="assets/images/Utopia_mechanism2.jpg" alt="Utopia Folding Mechanism" />
             </div>
           </div>
 
           <!-- 4.1 / FOLDING MECHANISM (2ª Immagine: Storyboard Full Screen) -->
           <div class="utopia-image-card utopia-card-fullscreen" data-title="/ FOLDING MECHANISM">
             <div class="utopia-card-media">
-              <img src="assets/images/Utopia_folding_storyboard.jpg" alt="Utopia Folding Storyboard" />
+              <img loading="lazy" decoding="async" src="assets/images/Utopia_folding_storyboard.jpg" alt="Utopia Folding Storyboard" />
             </div>
           </div>
 
           <!-- 4.2 / FOLDING MECHANISM (3ª Immagine: Tavola Cinematismi Centrata e Contenuta) -->
           <div class="utopia-image-card utopia-cinematismi-card" data-title="/ FOLDING MECHANISM">
             <div class="utopia-cinematismi-media">
-              <img src="assets/images/Tavola 4_cinematismi.jpg" alt="Utopia Kinematic Studies" class="utopia-cinematismi-img" />
+              <img loading="lazy" decoding="async" src="assets/images/Tavola 4_cinematismi.jpg" alt="Utopia Kinematic Studies" class="utopia-cinematismi-img" />
             </div>
           </div>
 
@@ -6500,7 +6538,7 @@
 
       <!-- 4. Immagine Finale a Tutta Larghezza (Full Screen) -->
       <div class="utopia-final-fullscreen">
-        <img src="assets/images/Utopia_closing.jpg" alt="Utopia Final View Fullscreen" class="utopia-final-img" />
+        <img loading="lazy" decoding="async" src="assets/images/Utopia_closing.jpg" alt="Utopia Final View Fullscreen" class="utopia-final-img" />
         <div class="utopia-final-caps">
           <span class="utopia-tag" style="left: 29%;">/ OPEN CONFIGURATION</span>
           <span class="utopia-tag" style="left: 55%;">/ HAND-CARRY CONFIGURATION</span>
@@ -6569,7 +6607,7 @@
 
       <!-- 1. Hero Fullscreen Cover -->
       <div class="climbex-hero-fullscreen">
-        <img src="assets/images/climbex_newcov_sfoca.jpg" alt="Climbex Hero Cover" class="climbex-hero-img" />
+        <img loading="lazy" decoding="async" src="assets/images/climbex_newcov_sfoca.jpg" alt="Climbex Hero Cover" class="climbex-hero-img" />
       </div>
 
       <!-- 2. Brief & Project Info Section (Canvas Bianco) -->
@@ -6623,7 +6661,7 @@
               </div>
             </div>
             <div class="climbex-card-media climbex-annotated-wrap">
-              <img src="assets/images/Climbex_bioinspiration_notext.jpg" alt="Climbex Bio-Inspiration" />
+              <img loading="lazy" decoding="async" src="assets/images/Climbex_bioinspiration_notext.jpg" alt="Climbex Bio-Inspiration" />
               <div class="climbex-overlay-label" style="left: 4.72%; top: 59.26%;">
                 <div class="label-title">/ HARD EDGE</div>
                 <div class="label-desc">PROVIDE SUPPORT</div>
@@ -6642,7 +6680,7 @@
           <!-- 2. / SKETCHES (Full Screen) -->
           <div class="climbex-image-card climbex-card-fullscreen" data-title="/ SKETCHES">
             <div class="climbex-card-media">
-              <img src="assets/images/Climbex_sketches.jpg" alt="Climbex Sketches" />
+              <img loading="lazy" decoding="async" src="assets/images/Climbex_sketches.jpg" alt="Climbex Sketches" />
             </div>
           </div>
 
@@ -6666,7 +6704,7 @@
               </h3>
             </div>
             <div class="climbex-card-media">
-              <img src="assets/images/Climbex_concept.jpg" alt="Climbex Concept" />
+              <img loading="lazy" decoding="async" src="assets/images/Climbex_concept.jpg" alt="Climbex Concept" />
             </div>
           </div>
 
@@ -6692,7 +6730,7 @@
           <!-- 4. / BIO-MIMICRY DNA (Foto 1) -->
           <div class="climbex-image-card" data-title="/ BIO-MIMICRY DNA">
             <div class="climbex-card-media">
-              <img src="assets/images/Climbex_dna.jpg" alt="Climbex Bio-Mimicry DNA 1" />
+              <img loading="lazy" decoding="async" src="assets/images/Climbex_dna.jpg" alt="Climbex Bio-Mimicry DNA 1" />
             </div>
           </div>
 
@@ -6706,7 +6744,7 @@
               </div>
             </div>
             <div class="climbex-card-media climbex-annotated-wrap">
-              <img src="assets/images/Climbex_dna2_notext.jpg" alt="Climbex Bio-Mimicry DNA 2" />
+              <img loading="lazy" decoding="async" src="assets/images/Climbex_dna2_notext.jpg" alt="Climbex Bio-Mimicry DNA 2" />
               <div class="climbex-overlay-label" style="left: 3.75%; top: 15.8%;">
                 <div class="label-title">/ SHORE A 85 RUBBER</div>
                 <div class="label-item">EDGE STABILITY</div>
@@ -6727,7 +6765,7 @@
           <!-- 6. / DESIGN (Full Screen) -->
           <div class="climbex-image-card climbex-card-fullscreen" data-title="/ DESIGN">
             <div class="climbex-card-media">
-              <img src="assets/images/Climbex_design.jpg" alt="Climbex Design" />
+              <img loading="lazy" decoding="async" src="assets/images/Climbex_design.jpg" alt="Climbex Design" />
             </div>
             <div class="climbex-design-captions">
               <div class="climbex-caption-col">
@@ -6748,7 +6786,7 @@
           <!-- 7. / FUNCTIONAL AREAS -->
           <div class="climbex-image-card" data-title="/ FUNCTIONAL AREAS">
             <div class="climbex-card-media climbex-annotated-wrap">
-              <img src="assets/images/climbex_functionalareas_notext.jpg" alt="Climbex Functional Areas" />
+              <img loading="lazy" decoding="async" src="assets/images/climbex_functionalareas_notext.jpg" alt="Climbex Functional Areas" />
               <!-- Colonna Sinistra -->
               <div class="climbex-overlay-label label-single" style="left: 3.75%; top: 7.65%;">SLING SHOT</div>
               <div class="climbex-overlay-label label-single" style="left: 3.75%; top: 52.59%;">STRAP SUPPORT</div>
@@ -6768,7 +6806,7 @@
           <!-- 8. / PROTOTYPE -->
           <div class="climbex-image-card" data-title="/ PROTOTYPE">
             <div class="climbex-card-media">
-              <img src="assets/images/Climbex_prototype.jpg" alt="Climbex Prototype" />
+              <img loading="lazy" decoding="async" src="assets/images/Climbex_prototype.jpg" alt="Climbex Prototype" />
             </div>
           </div>
 
@@ -6782,7 +6820,7 @@
 
       <!-- 4. Immagine Finale a Tutta Larghezza (Full Screen) -->
       <div class="climbex-final-fullscreen">
-        <img src="assets/images/Climbex_end.jpg" alt="Climbex Final View Fullscreen" class="climbex-final-img" />
+        <img loading="lazy" decoding="async" src="assets/images/Climbex_end.jpg" alt="Climbex Final View Fullscreen" class="climbex-final-img" />
       </div>
 
       <!-- 4.5 Navigazione Progetto Precedente / Successivo -->
@@ -6846,7 +6884,7 @@
 
       <!-- 1. Hero Fullscreen Cover (Immagine Blurrata + CONFIDENTIAL CONTENT) -->
       <div class="nyo-hero-fullscreen">
-        <img src="assets/images/nyo_confidential.jpg" alt="Nyo Confidential Hero Cover" class="nyo-hero-img" />
+        <img loading="lazy" decoding="async" src="assets/images/nyo_confidential.jpg" alt="Nyo Confidential Hero Cover" class="nyo-hero-img" />
         <div class="nyo-confidential-overlay">
           <h2 class="nyo-confidential-title text-nav-large">CONFIDENTIAL CONTENT</h2>
         </div>
@@ -6885,7 +6923,7 @@
 
       <!-- 2.5 Moodboard & Design Research a Tutta Ampiezza -->
       <div class="nyo-moodboard-fullscreen">
-        <img src="assets/images/moodboard_nyo.jpg" alt="NYO Initial Moodboard and Design Research" class="nyo-moodboard-img" />
+        <img loading="lazy" decoding="async" src="assets/images/moodboard_nyo.jpg" alt="NYO Initial Moodboard and Design Research" class="nyo-moodboard-img" />
       </div>
 
       <!-- 3. Navigazione Progetto Precedente / Successivo -->
@@ -6956,9 +6994,9 @@
         <div class="crocino crocino-bl"></div>
         <div class="crocino crocino-br"></div>
         <div class="about-photo-frame">
-          <img src="assets/images/about_photo_1.jpg" alt="Lorenzo Macaione" class="about-photo-img active" />
-          <img src="assets/images/about_photo_2.jpg" alt="Lorenzo Macaione" class="about-photo-img" />
-          <img src="assets/images/about_photo_3.jpg" alt="Lorenzo Macaione" class="about-photo-img" />
+          <img loading="lazy" decoding="async" src="assets/images/about_photo_1.jpg" alt="Lorenzo Macaione" class="about-photo-img active" />
+          <img loading="lazy" decoding="async" src="assets/images/about_photo_2.jpg" alt="Lorenzo Macaione" class="about-photo-img" />
+          <img loading="lazy" decoding="async" src="assets/images/about_photo_3.jpg" alt="Lorenzo Macaione" class="about-photo-img" />
         </div>
       </div>
     </div>
@@ -7294,50 +7332,51 @@
   </div>
 
   <!-- ========================================================================
+       MOBILE NAVBAR & MENU OVERLAY (FIGLI DIRETTI DI BODY -> SEMPRE SOPRA I PROGETTI SU MOBILE, HIDDEN SU PC)
+       ======================================================================== -->
+  <header id="mobile-navbar" class="mobile-navbar">
+    <button type="button" id="mobile-nav-contacts" class="mobile-nav-btn mobile-nav-contacts">
+      CONTACTS
+    </button>
+    <button type="button" id="mobile-nav-menu" class="mobile-nav-btn mobile-nav-menu">
+      MENU
+    </button>
+    <button type="button" id="mobile-nav-works" class="mobile-nav-works-btn">
+      WORKS
+    </button>
+  </header>
+
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay" aria-hidden="true">
+    <img src="assets/images/hero_cover_compr_mobile2.jpg" alt="" class="mobile-menu-bg" />
+
+    <div class="mobile-menu-topbar">
+      <button type="button" id="mobile-menu-contacts" class="mobile-nav-btn mobile-menu-contacts-btn">
+        CONTACTS
+      </button>
+      <nav class="mobile-menu-stack" aria-label="Mobile Menu Navigation">
+        <button type="button" id="mobile-menu-close" class="mobile-menu-item mobile-menu-close">CLOSE</button>
+        <button type="button" id="mobile-menu-works" class="mobile-menu-item mobile-menu-works">WORKS</button>
+        <button type="button" id="mobile-menu-about" class="mobile-menu-item mobile-menu-about">ABOUT</button>
+      </nav>
+    </div>
+
+    <div class="mobile-menu-bio">
+      <div>MY INDUSTRIAL DESIGN</div>
+      <div>WORLD,</div>
+      <div>YOU WILL FIND A BIT OF MY</div>
+      <div>MIND AND CREATIVITY</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
        MOBILE SHELL (VISIBILE SOLO SU VIEWPORT <= 1023px — ZERO IMPATTO SU PC)
        ======================================================================== -->
   <div id="mobile-shell" class="mobile-shell" aria-label="Mobile Portfolio">
-    <!-- Fixed Mobile Navbar (CONTACTS a sinistra, MENU o WORKS a destra) -->
-    <header id="mobile-navbar" class="mobile-navbar">
-      <button type="button" id="mobile-nav-contacts" class="mobile-nav-btn mobile-nav-contacts">
-        CONTACTS
-      </button>
-      <button type="button" id="mobile-nav-menu" class="mobile-nav-btn mobile-nav-menu">
-        MENU
-      </button>
-      <button type="button" id="mobile-nav-works" class="mobile-nav-works-btn">
-        WORKS
-      </button>
-    </header>
-
-    <!-- Mobile Menu Overlay (Reference 2) -->
-    <div id="mobile-menu-overlay" class="mobile-menu-overlay" aria-hidden="true">
-      <img src="assets/images/hero_cover_compr_mobile2.jpg" alt="" class="mobile-menu-bg" />
-
-      <div class="mobile-menu-topbar">
-        <button type="button" id="mobile-menu-contacts" class="mobile-nav-btn mobile-menu-contacts-btn">
-          CONTACTS
-        </button>
-        <nav class="mobile-menu-stack" aria-label="Mobile Menu Navigation">
-          <button type="button" id="mobile-menu-close" class="mobile-menu-item mobile-menu-close">CLOSE</button>
-          <button type="button" id="mobile-menu-works" class="mobile-menu-item mobile-menu-works">WORKS</button>
-          <button type="button" id="mobile-menu-about" class="mobile-menu-item mobile-menu-about">ABOUT</button>
-        </nav>
-      </div>
-
-      <div class="mobile-menu-bio">
-        <div>MY INDUSTRIAL DESIGN</div>
-        <div>WORLD,</div>
-        <div>YOU WILL FIND A BIT OF MY</div>
-        <div>MIND AND CREATIVITY</div>
-      </div>
-    </div>
-
     <!-- Scrollable Mobile Home Feed -->
     <main id="mobile-home-feed" class="mobile-home-feed">
       <!-- 1. Hero Opening Screen (Reference 1) -->
       <section id="mobile-hero-section" class="mobile-hero-section">
-        <img src="assets/images/hero_cover_compr_mobile2.jpg" alt="Lorenzo Macaione Portrait" class="mobile-hero-bg" />
+        <img src="assets/images/hero_cover_compr_mobile2.jpg" alt="Lorenzo Macaione Portrait" class="mobile-hero-bg" fetchpriority="high" decoding="sync" />
         <div class="mobile-hero-name">LORENZO MACAIONE</div>
         <div class="mobile-hero-bio">
           <div>INDUSTRIAL DESIGNER</div>
@@ -7350,27 +7389,27 @@
 
       <!-- 2. Fullscreen Project Covers (stesse immagini del carosello iniziale PC, nome centrato bianco con effetto difference) -->
       <section class="mobile-project-slide" data-mobile-project="1">
-        <img src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" class="mobile-project-img" />
+        <img src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" class="mobile-project-img" loading="lazy" decoding="async" />
         <h2 class="mobile-project-title">LUCIO</h2>
       </section>
 
       <section class="mobile-project-slide" data-mobile-project="2">
-        <img src="assets/images/Project2_Dea_compr.jpg" alt="DEA" class="mobile-project-img" />
+        <img src="assets/images/Project2_Dea_compr.jpg" alt="DEA" class="mobile-project-img" loading="lazy" decoding="async" />
         <h2 class="mobile-project-title">DEA</h2>
       </section>
 
       <section class="mobile-project-slide" data-mobile-project="3">
-        <img src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" class="mobile-project-img" />
+        <img src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" class="mobile-project-img" loading="lazy" decoding="async" />
         <h2 class="mobile-project-title">UTOPIA</h2>
       </section>
 
       <section class="mobile-project-slide" data-mobile-project="4">
-        <img src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" class="mobile-project-img" />
+        <img src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" class="mobile-project-img" loading="lazy" decoding="async" />
         <h2 class="mobile-project-title">CLIMBEX</h2>
       </section>
 
       <section class="mobile-project-slide" data-mobile-project="5">
-        <img src="assets/images/NYO_cover.jpg" alt="NYO" class="mobile-project-img" />
+        <img src="assets/images/NYO_cover.jpg" alt="NYO" class="mobile-project-img" loading="lazy" decoding="async" />
         <h2 class="mobile-project-title">NYO</h2>
       </section>
 

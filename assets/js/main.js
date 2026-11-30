@@ -2216,11 +2216,14 @@ function initLucioGallery() {
     }
 
     // 2.2 Mobile only: fade-in / fade-out titoletti sezione (/ INTERACTION, / MECHANISM, ecc.)
+    // Fade-in quando entrano dal basso (88%), fade-out ben visibile quando arrivano vicino alla parte alta (16%)
     if (window.innerWidth <= 1023) {
       cards.forEach((card) => {
         if (card.classList.contains('mobile-hide-card')) return;
-        const cRect = card.getBoundingClientRect();
-        const inActionZone = cRect.top <= winH * 0.88 && cRect.bottom >= winH * 0.14;
+        const kickerEl = card.querySelector('.mobile-section-kicker');
+        if (!kickerEl) return;
+        const kRect = kickerEl.getBoundingClientRect();
+        const inActionZone = kRect.top <= winH * 0.88 && kRect.top >= winH * 0.16;
         card.classList.toggle('is-mobile-active', inActionZone);
       });
     }
@@ -3967,6 +3970,28 @@ function initMobileShell() {
   const menuWorksBtn = document.getElementById('mobile-menu-works');
   const menuAboutBtn = document.getElementById('mobile-menu-about');
   const projectSlides = mobileShell.querySelectorAll('.mobile-project-slide[data-mobile-project]');
+
+  // Mobile only: prepara il brief di Lucio parola per parola (stessa fluidita di "DESIGNED AS A PIECE OF FURNITURE")
+  if (window.innerWidth <= 1023) {
+    const lucioBriefLines = document.querySelectorAll('#lucio-screen .lucio-brief-line');
+    let wordIndex = 0;
+    lucioBriefLines.forEach((lineEl) => {
+      if (lineEl.dataset.mobileWordSplit === '1') return;
+      const rawText = (lineEl.textContent || '').trim();
+      if (!rawText) return;
+      const words = rawText.split(/\s+/);
+      lineEl.textContent = '';
+      words.forEach((word) => {
+        const span = document.createElement('span');
+        span.className = 'mobile-brief-word';
+        span.textContent = word;
+        span.style.transitionDelay = `${(0.05 + wordIndex * 0.038).toFixed(3)}s`;
+        lineEl.appendChild(span);
+        wordIndex += 1;
+      });
+      lineEl.dataset.mobileWordSplit = '1';
+    });
+  }
 
   function syncMobileThemeColor() {
     if (!themeColorMeta || window.innerWidth > 1023) return;
