@@ -4643,63 +4643,301 @@
       cursor: grabbing;
     }
 
+    /* ========================================================================
+       MOBILE SHELL (HIDDEN ON PC >= 1024px — ZERO IMPACT ON DESKTOP)
+       ======================================================================== */
+    .mobile-shell {
+      display: none !important;
+    }
+
     /* Mobile / Tablet responsive */
     @media (max-width: 1023px) {
-      .left-section {
-        position: relative;
-        width: 100vw !important;
-        height: auto;
+      /* Nasconde la struttura desktop Home/Navbar su mobile */
+      .left-section,
+      .right-section,
+      #nav-contacts-btn,
+      #custom-edge-scrollbar {
+        display: none !important;
       }
-      body.portfolio-active .left-section {
-        width: 100vw !important;
-      }
-      .hero-container {
-        position: relative;
-        height: 70vh !important;
-      }
-      .bio-box {
-        position: relative;
-        height: auto;
-        padding: 30px 20px;
-      }
-      .bio-text div {
-        white-space: normal;
-      }
-      .right-section {
-        margin-left: 0;
+
+      html, body {
         width: 100vw;
-        padding-right: 0;
-        gap: var(--gap-projects);
-        transform: none !important;
-        opacity: 1 !important;
-        pointer-events: auto !important;
+        overflow-x: hidden;
+        background-color: #FFFFFF;
       }
-      .intro-element {
-        display: none !important;
+
+      body.mobile-menu-open {
+        overflow: hidden !important;
       }
-      .nav-portfolio {
-        opacity: 1 !important;
-        pointer-events: auto !important;
-        transform: none !important;
-      }
-      .hero-img-compr {
-        display: none !important;
-      }
-      .hero-img-ampia {
+
+      .mobile-shell {
         display: block !important;
-        opacity: 1 !important;
+        position: relative;
+        width: 100vw;
+        min-height: 100vh;
+        min-height: 100svh;
+        background-color: #FFFFFF;
       }
-      .nav-works {
-        display: none;
+
+      /* Quando una schermata interna (Progetto / About / Archive) è attiva, nascondi il feed Home mobile ma mantieni la navbar mobile */
+      body.lucio-active .mobile-home-feed,
+      body.dea-active .mobile-home-feed,
+      body.utopia-active .mobile-home-feed,
+      body.climbex-active .mobile-home-feed,
+      body.nyo-active .mobile-home-feed,
+      body.about-active .mobile-home-feed,
+      body.archive-active .mobile-home-feed {
+        display: none !important;
       }
-      .nav-about {
-        left: auto;
-        right: 120px;
-        transform: none;
+
+      /* Fixed Mobile Navbar (CONTACTS a sinistra, MENU a destra) */
+      .mobile-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        pointer-events: none;
+        mix-blend-mode: difference !important;
       }
-      .project-card {
-        height: 80vh;
+
+      body.mobile-menu-open .mobile-navbar {
+        opacity: 0;
+        pointer-events: none;
       }
+
+      .mobile-nav-btn {
+        background: transparent;
+        color: #FFFFFF !important;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 400 !important;
+        line-height: 1 !important;
+        letter-spacing: 0.015em !important;
+        text-transform: uppercase !important;
+        cursor: pointer;
+        pointer-events: auto;
+        padding: 4px 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Mobile Home Feed */
+      .mobile-home-feed {
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        background-color: #000000;
+      }
+
+      /* 1. Prima schermata di apertura (Reference 1) */
+      .mobile-hero-section {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: #FFFFFF;
+        flex-shrink: 0;
+      }
+
+      .mobile-hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+      }
+
+      .mobile-hero-name {
+        position: absolute;
+        top: 44.5%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 400 !important;
+        line-height: 1 !important;
+        letter-spacing: 0.02em !important;
+        color: #FFFFFF !important;
+        mix-blend-mode: difference !important;
+        white-space: nowrap;
+        user-select: none;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .mobile-hero-bio {
+        position: absolute;
+        left: clamp(14px, 4.1vw, 20px);
+        right: clamp(14px, 4.1vw, 20px);
+        bottom: clamp(18px, 4.8vw, 26px);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        font-weight: 700 !important;
+        line-height: 1.16 !important;
+        letter-spacing: -0.01em !important;
+        color: #FFFFFF !important;
+        mix-blend-mode: difference !important;
+        text-transform: uppercase !important;
+        user-select: none;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .mobile-hero-bio div {
+        font-weight: 700 !important;
+      }
+
+      /* 2. Schermate fullscreen progetti sotto la Hero */
+      .mobile-project-slide {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: #000000;
+        flex-shrink: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mobile-project-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+      }
+
+      .mobile-project-title {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(22px, 6.4vw, 32px) !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        letter-spacing: 0.02em !important;
+        color: #FFFFFF !important;
+        mix-blend-mode: difference !important;
+        text-transform: uppercase !important;
+        white-space: nowrap;
+        user-select: none;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* 3. Mobile Menu Overlay (Reference 2) */
+      .mobile-menu-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        background-color: #FFFFFF;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.34s;
+        overflow: hidden;
+      }
+
+      body.mobile-menu-open .mobile-menu-overlay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .mobile-menu-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+        opacity: 0.46;
+        pointer-events: none;
+      }
+
+      .mobile-menu-topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .mobile-menu-contacts-btn {
+        color: #000000 !important;
+      }
+
+      .mobile-menu-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: clamp(2px, 0.8vw, 5px);
+        margin-top: -4px;
+      }
+
+      .mobile-menu-item {
+        background: transparent;
+        color: #000000 !important;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(24px, 7.2vw, 32px) !important;
+        line-height: 1.12 !important;
+        letter-spacing: 0.01em !important;
+        text-transform: uppercase !important;
+        text-align: right;
+        cursor: pointer;
+        padding: 1px 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mobile-menu-close,
+      .mobile-menu-about {
+        font-weight: 400 !important;
+      }
+
+      .mobile-menu-works {
+        font-weight: 700 !important;
+      }
+
+      .mobile-menu-bio {
+        position: absolute;
+        left: clamp(14px, 4.1vw, 20px);
+        right: clamp(14px, 4.1vw, 20px);
+        bottom: clamp(18px, 4.8vw, 26px);
+        z-index: 3;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        font-weight: 700 !important;
+        line-height: 1.16 !important;
+        letter-spacing: -0.01em !important;
+        color: #FFFFFF !important;
+        mix-blend-mode: difference !important;
+        text-transform: uppercase !important;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      .mobile-menu-bio div {
+        font-weight: 700 !important;
+      }
+
       .about-scroll-content {
         padding-top: 80px;
         padding-bottom: 90px;
@@ -6508,6 +6746,86 @@
   <!-- Custom Right-Edge Proximity Scrollbar -->
   <div id="custom-edge-scrollbar" class="custom-edge-scrollbar" aria-hidden="true">
     <div id="custom-scrollbar-thumb" class="custom-scrollbar-thumb"></div>
+  </div>
+
+  <!-- ========================================================================
+       MOBILE SHELL (VISIBILE SOLO SU VIEWPORT <= 1023px — ZERO IMPATTO SU PC)
+       ======================================================================== -->
+  <div id="mobile-shell" class="mobile-shell" aria-label="Mobile Portfolio">
+    <!-- Fixed Mobile Navbar (CONTACTS a sinistra, MENU a destra) -->
+    <header id="mobile-navbar" class="mobile-navbar">
+      <button type="button" id="mobile-nav-contacts" class="mobile-nav-btn mobile-nav-contacts">
+        CONTACTS
+      </button>
+      <button type="button" id="mobile-nav-menu" class="mobile-nav-btn mobile-nav-menu">
+        MENU
+      </button>
+    </header>
+
+    <!-- Mobile Menu Overlay (Reference 2) -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay" aria-hidden="true">
+      <img src="assets/images/hero_cover_compr_mobile.jpg" alt="" class="mobile-menu-bg" />
+
+      <div class="mobile-menu-topbar">
+        <button type="button" id="mobile-menu-contacts" class="mobile-nav-btn mobile-menu-contacts-btn">
+          CONTACTS
+        </button>
+        <nav class="mobile-menu-stack" aria-label="Mobile Menu Navigation">
+          <button type="button" id="mobile-menu-close" class="mobile-menu-item mobile-menu-close">CLOSE</button>
+          <button type="button" id="mobile-menu-works" class="mobile-menu-item mobile-menu-works">WORKS</button>
+          <button type="button" id="mobile-menu-about" class="mobile-menu-item mobile-menu-about">ABOUT</button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu-bio">
+        <div>MY INDUSTRIAL DESIGN</div>
+        <div>WORLD,</div>
+        <div>YOU WILL FIND A BIT OF MY</div>
+        <div>MIND AND CREATIVITY</div>
+      </div>
+    </div>
+
+    <!-- Scrollable Mobile Home Feed -->
+    <main id="mobile-home-feed" class="mobile-home-feed">
+      <!-- 1. Hero Opening Screen (Reference 1) -->
+      <section id="mobile-hero-section" class="mobile-hero-section">
+        <img src="assets/images/hero_cover_compr_mobile.jpg" alt="Lorenzo Macaione Portrait" class="mobile-hero-bg" />
+        <div class="mobile-hero-name">LORENZO MACAIONE</div>
+        <div class="mobile-hero-bio">
+          <div>INDUSTRIAL DESIGNER</div>
+          <div>BASED IN MILAN.</div>
+          <div>SPECIALIZED IN PRODUCT</div>
+          <div>DEVELOPMENT.</div>
+          <div>FROM CONCEPT TO REALITY</div>
+        </div>
+      </section>
+
+      <!-- 2. Fullscreen Project Covers (stesse immagini del carosello iniziale PC, nome centrato bianco con effetto difference) -->
+      <section class="mobile-project-slide" data-mobile-project="1">
+        <img src="assets/images/Project1_Lucio_compr2.jpg" alt="LUCIO" class="mobile-project-img" />
+        <h2 class="mobile-project-title">LUCIO</h2>
+      </section>
+
+      <section class="mobile-project-slide" data-mobile-project="2">
+        <img src="assets/images/Project2_Dea_compr.jpg" alt="DEA" class="mobile-project-img" />
+        <h2 class="mobile-project-title">DEA</h2>
+      </section>
+
+      <section class="mobile-project-slide" data-mobile-project="3">
+        <img src="assets/images/Project3_Utopia_compr.jpg" alt="UTOPIA" class="mobile-project-img" />
+        <h2 class="mobile-project-title">UTOPIA</h2>
+      </section>
+
+      <section class="mobile-project-slide" data-mobile-project="4">
+        <img src="assets/images/climbex_newcov_sfoca_carosello.jpg" alt="CLIMBEX" class="mobile-project-img" />
+        <h2 class="mobile-project-title">CLIMBEX</h2>
+      </section>
+
+      <section class="mobile-project-slide" data-mobile-project="5">
+        <img src="assets/images/NYO_cover.jpg" alt="NYO" class="mobile-project-img" />
+        <h2 class="mobile-project-title">NYO</h2>
+      </section>
+    </main>
   </div>
 
   <!-- Scripts -->

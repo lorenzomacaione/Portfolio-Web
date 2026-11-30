@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectEndNav();
   initArchiveScreen();
   initCustomEdgeScrollbar();
+  initMobileShell();
 
   if (window.location.hash === '#archive') {
     document.body.classList.remove('intro-opening');
@@ -940,6 +941,7 @@ function initInfiniteScroll() {
 
   // Gestione Wheel & Trackpad: 100% fluida, senza snap e senza giri a vuoto
   window.addEventListener('wheel', (e) => {
+    if (window.innerWidth <= 1023) return;
     if (isAnyModalOpen()) return;
     if (isWorksScreenActive) return; // Non scrollare mentre la schermata WORKS è aperta
     if (document.body.classList.contains('archive-active')) {
@@ -3933,6 +3935,149 @@ function initCustomEdgeScrollbar() {
   });
 
   window.updateCustomEdgeScrollbar = updateThumbPosition;
+}
+
+// 14. Mobile Shell Controller (attivo solo su viewport <= 1023px — zero impatto su PC)
+function initMobileShell() {
+  const mobileShell = document.getElementById('mobile-shell');
+  if (!mobileShell) return;
+
+  const menuOverlay = document.getElementById('mobile-menu-overlay');
+  const navMenuBtn = document.getElementById('mobile-nav-menu');
+  const navContactsBtn = document.getElementById('mobile-nav-contacts');
+  const menuContactsBtn = document.getElementById('mobile-menu-contacts');
+  const menuCloseBtn = document.getElementById('mobile-menu-close');
+  const menuWorksBtn = document.getElementById('mobile-menu-works');
+  const menuAboutBtn = document.getElementById('mobile-menu-about');
+  const projectSlides = mobileShell.querySelectorAll('.mobile-project-slide[data-mobile-project]');
+
+  function openMobileMenu() {
+    document.body.classList.add('mobile-menu-open');
+    if (menuOverlay) menuOverlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMobileMenu() {
+    document.body.classList.remove('mobile-menu-open');
+    if (menuOverlay) menuOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function closeAllActiveOverlays() {
+    if (window.closeLucioScreen) window.closeLucioScreen();
+    if (window.closeDeaScreen) window.closeDeaScreen();
+    if (window.closeUtopiaScreen) window.closeUtopiaScreen();
+    if (window.closeClimbexScreen) window.closeClimbexScreen();
+    if (window.closeNyoScreen) window.closeNyoScreen();
+    if (window.closeAboutScreen) window.closeAboutScreen();
+    if (window.closeArchiveScreen) window.closeArchiveScreen();
+  }
+
+  function openContactsFromMobile() {
+    closeMobileMenu();
+    const activeProjectMap = [
+      { cls: 'lucio-active', screenId: 'lucio-screen', drawerId: 'lucio-contacts-section' },
+      { cls: 'dea-active', screenId: 'dea-screen', drawerId: 'dea-contacts-section' },
+      { cls: 'utopia-active', screenId: 'utopia-screen', drawerId: 'utopia-contacts-section' },
+      { cls: 'climbex-active', screenId: 'climbex-screen', drawerId: 'climbex-contacts-section' },
+      { cls: 'nyo-active', screenId: 'nyo-screen', drawerId: 'nyo-contacts-section' }
+    ];
+
+    for (const item of activeProjectMap) {
+      if (document.body.classList.contains(item.cls)) {
+        const screen = document.getElementById(item.screenId);
+        const drawer = document.getElementById(item.drawerId);
+        if (screen && drawer) {
+          screen.scrollTo({ top: drawer.offsetTop, behavior: 'smooth' });
+          return;
+        }
+      }
+    }
+
+    if (typeof window.goToContactsSection === 'function') {
+      window.goToContactsSection(false);
+    }
+  }
+
+  if (navMenuBtn) {
+    navMenuBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openMobileMenu();
+    });
+  }
+
+  if (menuCloseBtn) {
+    menuCloseBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+    });
+  }
+
+  if (navContactsBtn) {
+    navContactsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openContactsFromMobile();
+    });
+  }
+
+  if (menuContactsBtn) {
+    menuContactsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openContactsFromMobile();
+    });
+  }
+
+  if (menuWorksBtn) {
+    menuWorksBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      closeAllActiveOverlays();
+      const firstProject = mobileShell.querySelector('.mobile-project-slide[data-mobile-project="1"]');
+      if (firstProject) {
+        requestAnimationFrame(() => {
+          firstProject.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    });
+  }
+
+  if (menuAboutBtn) {
+    menuAboutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      if (typeof window.openAboutScreen === 'function') {
+        window.openAboutScreen();
+      }
+    });
+  }
+
+  projectSlides.forEach((slide) => {
+    slide.addEventListener('click', () => {
+      const id = slide.getAttribute('data-mobile-project');
+      closeMobileMenu();
+      switch (id) {
+        case '1':
+          if (typeof window.openLucioScreen === 'function') window.openLucioScreen(0);
+          break;
+        case '2':
+          if (typeof window.openDeaScreen === 'function') window.openDeaScreen(0);
+          break;
+        case '3':
+          if (typeof window.openUtopiaScreen === 'function') window.openUtopiaScreen(0);
+          break;
+        case '4':
+          if (typeof window.openClimbexScreen === 'function') window.openClimbexScreen(0);
+          break;
+        case '5':
+          if (typeof window.openNyoScreen === 'function') window.openNyoScreen(0);
+          break;
+      }
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) {
+      closeMobileMenu();
+    }
+  });
 }
 
 
