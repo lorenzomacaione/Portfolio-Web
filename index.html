@@ -4712,6 +4712,16 @@
         align-items: flex-start;
         pointer-events: none;
         mix-blend-mode: difference !important;
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        will-change: transform, opacity;
+      }
+
+      body.project-nav-hidden .mobile-navbar {
+        transform: translate3d(0, -115%, 0);
+        opacity: 0;
+        pointer-events: none;
       }
 
       body.mobile-menu-open .mobile-navbar {
@@ -5133,36 +5143,64 @@
       }
 
       /* ======================================================================
-         MOBILE LUCIO PROJECT PAGE (SOLO VIEWPORT <= 1023px — ZERO IMPATTO PC)
+         MOBILE PROJECT PAGES — UNIFICATO PER TUTTI I 5 PROGETTI
+         (LUCIO, DEA, UTOPIA, CLIMBEX, NYO — SOLO VIEWPORT <= 1023px, ZERO IMPATTO PC)
          ====================================================================== */
-      #lucio-screen.project-screen {
+      .project-screen {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior-y: contain;
         z-index: 40;
       }
 
-      /* 1. Immagine di apertura a metà schermata (50svh) per rispettare il taglio orizzontale */
-      #lucio-screen .lucio-hero-fullscreen {
+      /* 1. Immagine di apertura a metà schermata (50svh) su tutti i progetti */
+      .project-screen .lucio-hero-fullscreen,
+      .project-screen .dea-hero-fullscreen,
+      .project-screen .utopia-hero-fullscreen,
+      .project-screen .climbex-hero-fullscreen,
+      .project-screen .nyo-hero-fullscreen {
         width: 100% !important;
         height: 50vh !important;
         height: 50svh !important;
         overflow: hidden;
       }
 
-      #lucio-screen .lucio-hero-img {
+      .project-screen .lucio-hero-img,
+      .project-screen .dea-hero-img,
+      .project-screen .utopia-hero-img,
+      .project-screen .climbex-hero-img,
+      .project-screen .nyo-hero-img {
         width: 100% !important;
         height: 100% !important;
         object-fit: cover !important;
         object-position: center center !important;
       }
 
-      /* 2. Sezione Brief: stile e dimensione identici a "INDUSTRIAL DESIGNER BASED IN..." */
-      #lucio-screen .lucio-brief-section {
+      .project-screen .nyo-confidential-title {
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        line-height: 1.15 !important;
+        text-align: center !important;
+        padding: 0 clamp(14px, 4.1vw, 20px) !important;
+      }
+
+      /* 2. Sezione Brief su tutti i 5 progetti: stile identico a "INDUSTRIAL DESIGNER BASED IN..." + animazione parola per parola */
+      .project-screen .lucio-brief-section,
+      .project-screen .dea-brief-section,
+      .project-screen .utopia-brief-section,
+      .project-screen .climbex-brief-section,
+      .project-screen .nyo-brief-section {
         width: 100% !important;
         padding: clamp(26px, 6.8vw, 36px) clamp(14px, 4.1vw, 20px) clamp(44px, 11vw, 64px) !important;
       }
 
-      #lucio-screen .lucio-brief-text {
+      .project-screen .lucio-brief-text,
+      .project-screen .dea-brief-text,
+      .project-screen .utopia-brief-text,
+      .project-screen .climbex-brief-text,
+      .project-screen .nyo-brief-text {
         font-size: clamp(20px, 5.5vw, 26px) !important;
         font-weight: 700 !important;
         line-height: 1.16 !important;
@@ -5171,19 +5209,28 @@
         margin: 0 0 clamp(32px, 8.5vw, 48px) 0 !important;
       }
 
-      #lucio-screen .lucio-brief-line {
+      .project-screen .lucio-brief-line,
+      .project-screen .dea-brief-line,
+      .project-screen .utopia-brief-line,
+      .project-screen .climbex-brief-line,
+      .project-screen .nyo-brief-line {
         display: inline !important;
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
         font-weight: 700 !important;
+        white-space: normal !important;
       }
 
-      #lucio-screen .lucio-brief-line::after {
+      .project-screen .lucio-brief-line::after,
+      .project-screen .dea-brief-line::after,
+      .project-screen .utopia-brief-line::after,
+      .project-screen .climbex-brief-line::after,
+      .project-screen .nyo-brief-line::after {
         content: ' ';
       }
 
-      #lucio-screen .mobile-brief-word {
+      .project-screen .mobile-brief-word {
         display: inline-block;
         opacity: 0;
         transform: translateY(18px);
@@ -5193,21 +5240,34 @@
         font-weight: 700 !important;
       }
 
-      #lucio-screen .lucio-brief-section.is-revealed .mobile-brief-word {
+      .project-screen .lucio-brief-section.is-revealed .mobile-brief-word,
+      .project-screen .dea-brief-section.is-revealed .mobile-brief-word,
+      .project-screen .utopia-brief-section.is-revealed .mobile-brief-word,
+      .project-screen .climbex-brief-section.is-revealed .mobile-brief-word,
+      .project-screen .nyo-brief-section.is-revealed .mobile-brief-word {
         opacity: 1;
         transform: translateY(0);
       }
 
-      /* 3. Informazioni progettuali: valori come navbar (Regular 400), titoletti grigi Bold (700) */
-      #lucio-screen .lucio-project-info {
+      /* 3. Informazioni progettuali su tutti i 5 progetti: TUTTI I TESTI IN BOLD (700), dimensione navbar */
+      .project-screen .lucio-project-info,
+      .project-screen .dea-project-info,
+      .project-screen .utopia-project-info,
+      .project-screen .climbex-project-info {
         gap: clamp(20px, 5.5vw, 28px) !important;
       }
 
-      #lucio-screen .lucio-info-group {
+      .project-screen .lucio-info-group,
+      .project-screen .dea-info-group,
+      .project-screen .utopia-info-group,
+      .project-screen .climbex-info-group {
         gap: 4px !important;
       }
 
-      #lucio-screen .lucio-info-label {
+      .project-screen .lucio-info-label,
+      .project-screen .dea-info-label,
+      .project-screen .utopia-info-label,
+      .project-screen .climbex-info-label {
         font-size: clamp(13px, 3.6vw, 15.5px) !important;
         font-weight: 700 !important;
         line-height: 1.25 !important;
@@ -5217,7 +5277,10 @@
         padding-left: 0 !important;
       }
 
-      #lucio-screen .lucio-info-slash {
+      .project-screen .lucio-info-slash,
+      .project-screen .dea-info-slash,
+      .project-screen .utopia-info-slash,
+      .project-screen .climbex-info-slash {
         position: static !important;
         display: inline !important;
         margin-right: 0.28em !important;
@@ -5225,23 +5288,62 @@
         color: #888888 !important;
       }
 
-      #lucio-screen .lucio-info-val {
+      .project-screen .lucio-info-val,
+      .project-screen .dea-info-val,
+      .project-screen .utopia-info-val,
+      .project-screen .climbex-info-val {
         font-size: clamp(13px, 3.6vw, 15.5px) !important;
-        font-weight: 400 !important;
+        font-weight: 700 !important;
         line-height: 1.35 !important;
         letter-spacing: 0.015em !important;
         color: #000000 !important;
         white-space: normal !important;
       }
 
-      /* 4. Tutte le immagini a piena larghezza 100% (non allineate a destra come su PC) */
-      #lucio-screen .lucio-toast-fullscreen {
+      /* NYO Disclaimer & Moodboard */
+      .project-screen .nyo-disclaimer-block {
+        margin-top: clamp(32px, 8.5vw, 48px) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .project-screen .nyo-disclaimer-tag {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 700 !important;
+        color: #888888 !important;
+        margin-bottom: 10px !important;
+      }
+
+      .project-screen .nyo-disclaimer-body {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 400 !important;
+        line-height: 1.38 !important;
+        color: #000000 !important;
+      }
+
+      .project-screen .nyo-moodboard-fullscreen {
+        width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .project-screen .nyo-moodboard-img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+
+      /* 4. Render di apertura a piena larghezza 100% */
+      .project-screen .lucio-toast-fullscreen,
+      .project-screen .dea-lied-fullscreen,
+      .project-screen .utopia-tied-fullscreen {
         width: 100% !important;
         margin-bottom: clamp(42px, 11vw, 64px) !important;
       }
 
-      /* 5. Sezione LUCIO1 + "DESIGNED AS A PIECE OF FURNITURE" sotto l'immagine su 1-2 righe */
-      #lucio-screen .lucio-furniture-section {
+      /* 5. Sezioni Claim + Immagine (LUCIO, DEA, UTOPIA): foto sopra a 100%, testo claim sotto su 1-2 righe */
+      .project-screen .lucio-furniture-section,
+      .project-screen .dea-furniture-section,
+      .project-screen .utopia-furniture-section {
         width: 100% !important;
         display: flex !important;
         flex-direction: column-reverse !important;
@@ -5250,19 +5352,25 @@
         margin-bottom: clamp(48px, 12vw, 72px) !important;
       }
 
-      #lucio-screen .lucio-furniture-images-col {
+      .project-screen .lucio-furniture-images-col,
+      .project-screen .dea-furniture-images-col,
+      .project-screen .utopia-furniture-images-col {
         width: 100% !important;
         margin-left: 0 !important;
       }
 
-      #lucio-screen .lucio-furniture-titles-col {
+      .project-screen .lucio-furniture-titles-col,
+      .project-screen .dea-furniture-titles-col,
+      .project-screen .utopia-furniture-titles-col {
         position: static !important;
         width: 100% !important;
         height: auto !important;
         padding: clamp(18px, 4.8vw, 26px) clamp(14px, 4.1vw, 20px) 0 !important;
       }
 
-      #lucio-screen .lucio-furniture-title {
+      .project-screen .lucio-furniture-title,
+      .project-screen .dea-furniture-title,
+      .project-screen .utopia-furniture-title {
         font-size: clamp(20px, 5.5vw, 26px) !important;
         font-weight: 700 !important;
         line-height: 1.16 !important;
@@ -5270,30 +5378,44 @@
         color: #000000 !important;
       }
 
-      #lucio-screen .lucio-sculptural-line {
+      .project-screen .lucio-sculptural-line,
+      .project-screen .dea-sculptural-line,
+      .project-screen .utopia-sculptural-line {
         display: inline !important;
       }
 
-      #lucio-screen .lucio-sculptural-line::after {
+      .project-screen .lucio-sculptural-line::after,
+      .project-screen .dea-sculptural-line::after,
+      .project-screen .utopia-sculptural-line::after {
         content: ' ';
       }
 
-      #lucio-screen .sculpture-word {
+      .project-screen .sculpture-word,
+      .project-screen .sculptural-word {
         font-weight: 700 !important;
       }
 
-      /* 6. Galleria immagini a tutta larghezza + titoletti sezione con fade-in/fade-out */
-      #lucio-screen .lucio-gallery-section {
+      /* 6. Gallerie immagini a tutta larghezza + titoletti sezione Bold con fade-in/fade-out */
+      .project-screen .lucio-gallery-section,
+      .project-screen .dea-gallery-section,
+      .project-screen .utopia-gallery-section,
+      .project-screen .climbex-gallery-section {
         width: 100% !important;
         display: block !important;
         padding: 0 !important;
       }
 
-      #lucio-screen .lucio-titles-col {
+      .project-screen .lucio-titles-col,
+      .project-screen .dea-titles-col,
+      .project-screen .utopia-titles-col,
+      .project-screen .climbex-titles-col {
         display: none !important;
       }
 
-      #lucio-screen .lucio-images-col {
+      .project-screen .lucio-images-col,
+      .project-screen .dea-images-col,
+      .project-screen .utopia-images-col,
+      .project-screen .climbex-images-col {
         width: 100% !important;
         margin-left: 0 !important;
         display: flex !important;
@@ -5301,7 +5423,10 @@
         gap: clamp(46px, 12vw, 68px) !important;
       }
 
-      #lucio-screen .lucio-image-card {
+      .project-screen .lucio-image-card,
+      .project-screen .dea-image-card,
+      .project-screen .utopia-image-card,
+      .project-screen .climbex-image-card {
         width: 100% !important;
         position: relative !important;
         display: flex !important;
@@ -5311,13 +5436,13 @@
       }
 
       /* Nasconde su mobile LUCIO_mechanism + "/ HOW DOES IT WORK?" e il testo grande di CRUMB TRAY */
-      #lucio-screen .mobile-hide-card,
-      #lucio-screen .mobile-hide-desc {
+      .project-screen .mobile-hide-card,
+      .project-screen .mobile-hide-desc {
         display: none !important;
       }
 
       /* Titoletto sezione in alto a sinistra sopra l'immagine in Bold (700) con fade-in/fade-out */
-      #lucio-screen .mobile-section-kicker {
+      .project-screen .mobile-section-kicker {
         display: block !important;
         order: 1;
         padding: 0 clamp(14px, 4.1vw, 20px) clamp(10px, 2.8vw, 14px);
@@ -5333,25 +5458,45 @@
         transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      #lucio-screen .lucio-image-card.is-mobile-active .mobile-section-kicker {
+      .project-screen .lucio-image-card.is-mobile-active .mobile-section-kicker,
+      .project-screen .dea-image-card.is-mobile-active .mobile-section-kicker,
+      .project-screen .utopia-image-card.is-mobile-active .mobile-section-kicker,
+      .project-screen .climbex-image-card.is-mobile-active .mobile-section-kicker {
         opacity: 1;
         transform: translateY(0);
       }
 
-      #lucio-screen .lucio-card-media {
+      .project-screen .lucio-card-media,
+      .project-screen .dea-card-media,
+      .project-screen .utopia-card-media,
+      .project-screen .utopia-cinematismi-media,
+      .project-screen .climbex-card-media {
         order: 2;
         width: 100% !important;
         margin: 0 !important;
+        padding: 0 !important;
       }
 
-      #lucio-screen .lucio-card-media img {
+      .project-screen .lucio-card-media img,
+      .project-screen .dea-card-media img,
+      .project-screen .utopia-card-media img,
+      .project-screen .utopia-cinematismi-media img,
+      .project-screen .climbex-card-media img,
+      .project-screen .dea-assembly-video-wrap,
+      .project-screen .dea-assembly-video,
+      .project-screen .climbex-prototype-video-wrap,
+      .project-screen .climbex-prototype-video {
         width: 100% !important;
         height: auto !important;
+        max-height: none !important;
         display: block !important;
       }
 
-      /* Descrizioni spostate sotto l'immagine a piena larghezza con i margini */
-      #lucio-screen .lucio-card-side-desc {
+      /* Descrizioni spostate sotto l'immagine a piena larghezza con i margini su tutti i progetti */
+      .project-screen .lucio-card-side-desc,
+      .project-screen .dea-card-side-desc,
+      .project-screen .utopia-card-side-desc,
+      .project-screen .climbex-card-side-desc {
         order: 3;
         position: static !important;
         top: auto !important;
@@ -5362,17 +5507,75 @@
         box-sizing: border-box !important;
       }
 
-      #lucio-screen .lucio-card-side-desc::before {
+      .project-screen .lucio-card-side-desc::before,
+      .project-screen .dea-card-side-desc::before {
         display: none !important;
       }
 
-      #lucio-screen .desc-proximity-fade {
+      .project-screen .desc-proximity-fade {
         opacity: 1 !important;
       }
 
-      /* Frase Lucio_interaction ("THE ENTIRE BODY BECOMES...") identica a CONTACTS della navbar */
-      #lucio-screen .interaction-line-light,
-      #lucio-screen .interaction-line-bold {
+      /* Adattamenti specifici UTOPIA: Context & Target + Technology */
+      .project-screen .utopia-ct-overlay {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px) 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: clamp(16px, 4.4vw, 22px) !important;
+        background: transparent !important;
+      }
+
+      .project-screen .utopia-ct-heading {
+        font-size: clamp(13px, 3.6vw, 15.5px) !important;
+        font-weight: 700 !important;
+        color: #888888 !important;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+      }
+
+      .project-screen .utopia-ct-slash {
+        position: static !important;
+        margin-right: 0.28em !important;
+        color: #888888 !important;
+      }
+
+      .project-screen .utopia-tech-stage {
+        height: auto !important;
+        min-height: 0 !important;
+      }
+
+      .project-screen .utopia-tech-grid,
+      .project-screen .utopia-tech-cards {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: clamp(18px, 5vw, 26px) !important;
+        width: 100% !important;
+        padding: 0 clamp(14px, 4.1vw, 20px) !important;
+      }
+
+      /* Adattamenti specifici CLIMBEX: overlay labels + design captions */
+      .project-screen .climbex-overlay-label {
+        font-size: 9px !important;
+      }
+
+      .project-screen .climbex-design-captions {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px) 0 !important;
+      }
+
+      /* Testi secondari descrittivi coerenti con navbar (Regular 400) */
+      .project-screen .interaction-line-light,
+      .project-screen .interaction-line-bold,
+      .project-screen .interaction-line,
+      .project-screen .lucio-side-desc-body,
+      .project-screen .dea-side-desc-body,
+      .project-screen .utopia-side-desc-body,
+      .project-screen .climbex-side-desc-body,
+      .project-screen .climbex-design-caption-text {
         font-size: clamp(13px, 3.6vw, 15.5px) !important;
         font-weight: 400 !important;
         line-height: 1.38 !important;
@@ -5381,8 +5584,20 @@
         white-space: normal !important;
       }
 
-      /* Domanda progettuale "/ WHAT ABOUT THE CRUMBS?" grande Bold + testo descrittivo come navbar */
-      #lucio-screen .lucio-side-desc-heading {
+      .project-screen .lucio-side-desc-body p,
+      .project-screen .dea-side-desc-body p,
+      .project-screen .utopia-side-desc-body p,
+      .project-screen .climbex-side-desc-body p {
+        font-weight: 400 !important;
+        margin: 0 0 clamp(10px, 2.8vw, 14px) 0 !important;
+      }
+
+      /* Domande progettuali / Titoli descrittivi grandi Bold */
+      .project-screen .lucio-side-desc-heading,
+      .project-screen .dea-side-desc-heading,
+      .project-screen .utopia-side-desc-heading,
+      .project-screen .climbex-side-desc-heading,
+      .project-screen .climbex-design-caption-title {
         font-size: clamp(20px, 5.5vw, 26px) !important;
         font-weight: 700 !important;
         line-height: 1.16 !important;
@@ -5392,20 +5607,10 @@
         margin: 0 0 clamp(12px, 3.2vw, 16px) 0 !important;
       }
 
-      #lucio-screen .lucio-side-desc-body {
-        font-size: clamp(13px, 3.6vw, 15.5px) !important;
-        font-weight: 400 !important;
-        line-height: 1.38 !important;
-        letter-spacing: 0.015em !important;
-        color: #000000 !important;
-      }
-
-      #lucio-screen .lucio-side-desc-body p {
-        font-weight: 400 !important;
-        margin: 0 0 clamp(10px, 2.8vw, 14px) 0 !important;
-      }
-
-      #lucio-screen .lucio-final-fullscreen {
+      .project-screen .lucio-final-fullscreen,
+      .project-screen .dea-final-fullscreen,
+      .project-screen .utopia-closing-fullscreen,
+      .project-screen .climbex-final-fullscreen {
         width: 100% !important;
         margin-top: clamp(46px, 12vw, 68px) !important;
       }
@@ -5443,45 +5648,49 @@
         margin-top: 8px !important;
       }
 
-      /* 8. Schermata CONTACTS finale su Lucio: identica a Home ma invertita (Bianco su Nero) + effetto Bounce */
-      #lucio-contacts-section.project-contacts-drawer {
+      /* 8. Schermata CONTACTS finale su TUTTI I 5 PROGETTI: Bianco su Nero, compatta, sopra barra iPhone + Bounce */
+      .project-contacts-drawer {
         --contacts-offset: 0px;
         width: 100% !important;
         height: auto !important;
-        min-height: 50svh !important;
+        min-height: 46% !important;
         background-color: #000000 !important;
         padding: 0 !important;
         display: block !important;
         overflow: hidden !important;
       }
 
-      #lucio-contacts-section.project-contacts-drawer::before {
+      .project-contacts-drawer::before {
         display: none !important;
         content: none !important;
       }
 
-      #lucio-contacts-section .contacts-center-group,
-      #lucio-contacts-section .contacts-bottom-bar {
+      .project-contacts-drawer .contacts-center-group,
+      .project-contacts-drawer .contacts-bottom-bar {
         display: none !important;
       }
 
-      #lucio-contacts-section .mobile-project-contacts {
+      .project-contacts-drawer .mobile-project-contacts {
         position: relative;
         z-index: 2;
         display: flex !important;
         flex-direction: column;
         justify-content: space-between;
         width: 100%;
-        min-height: 50svh;
+        min-height: 46%;
         background-color: #000000 !important;
         color: #FFFFFF !important;
-        padding: clamp(34px, 9vw, 48px) clamp(14px, 4.1vw, 20px) clamp(20px, 5vw, 28px);
+        padding: clamp(32px, 8.5vw, 44px) clamp(14px, 4.1vw, 20px) calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 6vw, 32px));
         box-sizing: border-box;
       }
 
-      #lucio-contacts-section .mobile-project-contacts > * {
+      .project-contacts-drawer .mobile-project-contacts > * {
         transform: translate3d(0, var(--contacts-offset, 0px), 0);
         will-change: transform;
+      }
+
+      .mobile-project-contacts .mobile-contacts-links {
+        margin: clamp(36px, 10vw, 54px) 0 clamp(36px, 10vw, 54px);
       }
 
       .mobile-project-contacts .mobile-contacts-title,

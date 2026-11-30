@@ -2118,9 +2118,10 @@ function updateProjectNavbarScroll(screen, heroSelector, headerScrolledClass, na
     document.body.classList.remove(headerScrolledClass);
   }
 
-  // Fase 2: in corrispondenza della fine della prima immagine (dove prima saliva il titolo),
-  // tutta la navbar sale e scompare scorrendo in giù; riappare scorrendo in su mostrando il nome progetto
-  if (hRect.bottom <= 60) {
+  // Fase 2: in corrispondenza della fine della prima immagine (o su mobile appena si scrolla verso il basso),
+  // tutta la navbar sale e scompare scorrendo in giù; riappare scorrendo in su
+  const shouldAutoHideNav = window.innerWidth <= 1023 ? (currentScrollTop > 36) : (hRect.bottom <= 60);
+  if (shouldAutoHideNav) {
     if (deltaY > 1.5) {
       document.body.classList.add('project-nav-hidden');
     } else if (deltaY < -1.5) {
@@ -3971,26 +3972,84 @@ function initMobileShell() {
   const menuAboutBtn = document.getElementById('mobile-menu-about');
   const projectSlides = mobileShell.querySelectorAll('.mobile-project-slide[data-mobile-project]');
 
-  // Mobile only: prepara il brief di Lucio parola per parola (stessa fluidita di "DESIGNED AS A PIECE OF FURNITURE")
+  // Mobile only: prepara tutti e 5 i progetti (brief parola-per-parola, titoletti sezione con fade-in/out, contacts invertiti)
   if (window.innerWidth <= 1023) {
-    const lucioBriefLines = document.querySelectorAll('#lucio-screen .lucio-brief-line');
-    let wordIndex = 0;
-    lucioBriefLines.forEach((lineEl) => {
-      if (lineEl.dataset.mobileWordSplit === '1') return;
-      const rawText = (lineEl.textContent || '').trim();
-      if (!rawText) return;
-      const words = rawText.split(/\s+/);
-      lineEl.textContent = '';
-      words.forEach((word) => {
-        const span = document.createElement('span');
-        span.className = 'mobile-brief-word';
-        span.textContent = word;
-        span.style.transitionDelay = `${(0.05 + wordIndex * 0.038).toFixed(3)}s`;
-        lineEl.appendChild(span);
-        wordIndex += 1;
+    const projectScreenIds = ['lucio-screen', 'dea-screen', 'utopia-screen', 'climbex-screen', 'nyo-screen'];
+
+    // A) Animazione armoniosa parola per parola per il brief di tutti i 5 progetti
+    projectScreenIds.forEach((screenId) => {
+      const screenEl = document.getElementById(screenId);
+      if (!screenEl) return;
+      const briefLines = screenEl.querySelectorAll('[class$="-brief-line"]');
+      let wordIndex = 0;
+      briefLines.forEach((lineEl) => {
+        if (lineEl.dataset.mobileWordSplit === '1') return;
+        const rawText = (lineEl.textContent || '').trim();
+        if (!rawText) return;
+        const words = rawText.split(/\s+/);
+        lineEl.textContent = '';
+        words.forEach((word) => {
+          const span = document.createElement('span');
+          span.className = 'mobile-brief-word';
+          span.textContent = word;
+          span.style.transitionDelay = `${(0.05 + wordIndex * 0.036).toFixed(3)}s`;
+          lineEl.appendChild(span);
+          wordIndex += 1;
+        });
+        lineEl.dataset.mobileWordSplit = '1';
       });
-      lineEl.dataset.mobileWordSplit = '1';
     });
+
+    // B) Inietta .mobile-section-kicker in DEA, UTOPIA, CLIMBEX (una volta per cambio sezione) + fade-in / fade-out
+    const galleryScreenConfigs = [
+      { id: 'dea-screen', cardSel: '.dea-image-card' },
+      { id: 'utopia-screen', cardSel: '.utopia-image-card' },
+      { id: 'climbex-screen', cardSel: '.climbex-image-card' }
+    ];
+
+    galleryScreenConfigs.forEach(({ id, cardSel }) => {
+      const screenEl = document.getElementById(id);
+      if (!screenEl) return;
+      const cards = Array.from(screenEl.querySelectorAll(cardSel));
+      let lastTitle = '';
+      cards.forEach((card) => {
+        if (card.classList.contains('mobile-hide-card')) return;
+        const t = (card.getAttribute('data-title') || '').trim();
+        if (t && t !== lastTitle && !card.querySelector('.mobile-section-kicker')) {
+          const kicker = document.createElement('div');
+          kicker.className = 'mobile-section-kicker';
+          kicker.setAttribute('aria-hidden', 'true');
+          kicker.textContent = t;
+          card.insertBefore(kicker, card.firstChild);
+        }
+        if (t) lastTitle = t;
+      });
+
+      const updateKickers = () => {
+        const winH = window.innerHeight || 800;
+        cards.forEach((card) => {
+          if (card.classList.contains('mobile-hide-card')) return;
+          const kickerEl = card.querySelector('.mobile-section-kicker');
+          if (!kickerEl) return;
+          const kRect = kickerEl.getBoundingClientRect();
+          const inActionZone = kRect.top <= winH * 0.88 && kRect.top >= winH * 0.16;
+          card.classList.toggle('is-mobile-active', inActionZone);
+        });
+      };
+
+      screenEl.addEventListener('scroll', updateKickers, { passive: true });
+    });
+
+    // C) Clona la sezione Contacts compatta bianco-su-nero di Lucio anche in DEA, UTOPIA, CLIMBEX e NYO
+    const templateContacts = document.querySelector('#lucio-contacts-section .mobile-project-contacts');
+    if (templateContacts) {
+      ['dea-contacts-section', 'utopia-contacts-section', 'climbex-contacts-section', 'nyo-contacts-section'].forEach((drawerId) => {
+        const drawer = document.getElementById(drawerId);
+        if (drawer && !drawer.querySelector('.mobile-project-contacts')) {
+          drawer.insertBefore(templateContacts.cloneNode(true), drawer.firstChild);
+        }
+      });
+    }
   }
 
   function syncMobileThemeColor() {
@@ -4152,6 +4211,15 @@ function initMobileShell() {
     });
   }
 
+  function kickProjectMobileInit(screenId) {
+    document.body.classList.remove('project-nav-hidden');
+    requestAnimationFrame(() => {
+      const screenEl = document.getElementById(screenId);
+      if (screenEl) screenEl.dispatchEvent(new Event('scroll'));
+      if (window.syncProjectEndNavArrows) window.syncProjectEndNavArrows();
+    });
+  }
+
   projectSlides.forEach((slide) => {
     slide.addEventListener('click', () => {
       const id = slide.getAttribute('data-mobile-project');
@@ -4160,24 +4228,32 @@ function initMobileShell() {
         case '1':
           if (typeof window.openLucioScreen === 'function') {
             window.openLucioScreen(0);
-            requestAnimationFrame(() => {
-              const lucioScreen = document.getElementById('lucio-screen');
-              if (lucioScreen) lucioScreen.dispatchEvent(new Event('scroll'));
-              if (window.syncProjectEndNavArrows) window.syncProjectEndNavArrows();
-            });
+            kickProjectMobileInit('lucio-screen');
           }
           break;
         case '2':
-          if (typeof window.openDeaScreen === 'function') window.openDeaScreen(0);
+          if (typeof window.openDeaScreen === 'function') {
+            window.openDeaScreen(0);
+            kickProjectMobileInit('dea-screen');
+          }
           break;
         case '3':
-          if (typeof window.openUtopiaScreen === 'function') window.openUtopiaScreen(0);
+          if (typeof window.openUtopiaScreen === 'function') {
+            window.openUtopiaScreen(0);
+            kickProjectMobileInit('utopia-screen');
+          }
           break;
         case '4':
-          if (typeof window.openClimbexScreen === 'function') window.openClimbexScreen(0);
+          if (typeof window.openClimbexScreen === 'function') {
+            window.openClimbexScreen(0);
+            kickProjectMobileInit('climbex-screen');
+          }
           break;
         case '5':
-          if (typeof window.openNyoScreen === 'function') window.openNyoScreen(0);
+          if (typeof window.openNyoScreen === 'function') {
+            window.openNyoScreen(0);
+            kickProjectMobileInit('nyo-screen');
+          }
           break;
       }
     });
