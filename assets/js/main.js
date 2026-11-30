@@ -2437,19 +2437,22 @@ function initUtopiaGallery() {
     const compRect = techComposite.getBoundingClientRect();
     const dockRect = dockedOrtho.getBoundingClientRect(); // destinazione reale (si muove con lo scroll)
 
+    const isMobile = window.innerWidth <= 1023;
+
     // A. FADE-IN basato sul TEMPO (visibile a qualsiasi velocità di scroll):
     // l'immagine sale ancora invisibile, e quando arriva a metà schermo si dissolve (CSS transition 1.1s).
     // Isteresi per evitare sfarfallii: rientra solo scrollando indietro oltre l'80% dello schermo.
-    if (baseRect.top <= winH * 0.62) {
+    const revealTrigger = isMobile ? winH * 0.72 : winH * 0.62;
+    if (baseRect.top <= revealTrigger) {
       flyingOrtho.classList.add('is-revealed');
-    } else if (baseRect.top > winH * 0.80) {
+    } else if (baseRect.top > winH * 0.85) {
       flyingOrtho.classList.remove('is-revealed');
     }
 
     // B. Progresso t dell'aggancio: parte appena l'ortogonale si stabilizza al centro
-    // e si completa già al 44% dello schermo, così si gode tutta la transizione e l'aggancio.
-    const dockStart = winH * 1.12;
-    const dockEnd = winH * 0.44;
+    // e si completa già al 44% dello schermo (36% su mobile), così si gode tutta la transizione e l'aggancio.
+    const dockStart = isMobile ? winH * 1.05 : winH * 1.12;
+    const dockEnd = isMobile ? winH * 0.36 : winH * 0.44;
     const t = Math.max(0, Math.min(1, (dockStart - compRect.top) / (dockStart - dockEnd)));
 
     // Scritta di sfondo "UTOPIA": resta ferma al centro dietro la bici e sfuma prima che salga la tavola
@@ -2509,11 +2512,12 @@ function initUtopiaGallery() {
       }
     }
 
-    // 2.1 Reveal progressivo parola per parola di "COMPACT MOBILITY ENGINEERED FOR THE URBAN COMMUTE"
+    // 2.1 Reveal progressivo parola per parola di "REDEFINE THE URBAN COMMUTE"
     const furnitureSec = screen ? screen.querySelector('.utopia-furniture-section') : null;
     if (furnitureSec) {
       const fRect = furnitureSec.getBoundingClientRect();
-      if (fRect.top <= winH * 0.55) {
+      const triggerRatio = window.innerWidth <= 1023 ? 0.86 : 0.55;
+      if (fRect.top <= winH * triggerRatio) {
         furnitureSec.classList.add('is-revealed');
       } else if (fRect.top >= winH * 0.95) {
         furnitureSec.classList.remove('is-revealed');

@@ -4653,7 +4653,8 @@
     .mobile-navbar,
     .mobile-menu-overlay,
     .mobile-section-kicker,
-    .mobile-project-contacts {
+    .mobile-project-contacts,
+    .mobile-utopia-closing-caps {
       display: none !important;
     }
 
@@ -5516,44 +5517,171 @@
         opacity: 1 !important;
       }
 
-      /* Adattamenti specifici UTOPIA: Context & Target + Technology */
-      .project-screen .utopia-ct-overlay {
+      /* Adattamenti specifici UTOPIA (SOLO MOBILE <= 1023px) */
+
+      /* 1. Rimuove UTOPIA4_edit e associa "REDEFINE THE URBAN COMMUTE" direttamente sotto UTOPIA2_edit */
+      #utopia-screen .utopia-tied-fullscreen {
+        margin-bottom: 0 !important;
+      }
+
+      #utopia-screen .utopia-furniture-images-col {
+        display: none !important;
+      }
+
+      #utopia-screen .utopia-furniture-section {
+        margin-bottom: clamp(46px, 12vw, 68px) !important;
+      }
+
+      /* 2. UTOPIA4_edit_reproportioned: / CONTEXT e / TARGET sovrapposti in nero sulla foto; paragrafo sotto a piena larghezza senza crocini */
+      #utopia-screen .utopia-ct-media {
+        position: relative !important;
+        display: block !important;
+      }
+
+      #utopia-screen .utopia-ct-overlay {
         position: static !important;
         transform: none !important;
         width: 100% !important;
-        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px) 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: clamp(16px, 4.4vw, 22px) !important;
+        padding: 0 !important;
+        display: block !important;
         background: transparent !important;
+        pointer-events: auto !important;
       }
 
-      .project-screen .utopia-ct-heading {
+      #utopia-screen .utopia-ct-overlay .utopia-ct-group:nth-child(1) {
+        position: absolute !important;
+        top: clamp(14px, 4vw, 22px) !important;
+        left: clamp(14px, 4.1vw, 20px) !important;
+        z-index: 3 !important;
+        margin: 0 !important;
+      }
+
+      #utopia-screen .utopia-ct-overlay .utopia-ct-group:nth-child(2) {
+        position: absolute !important;
+        top: clamp(66px, 17.5vw, 88px) !important;
+        left: clamp(14px, 4.1vw, 20px) !important;
+        z-index: 3 !important;
+        margin: 0 !important;
+      }
+
+      #utopia-screen .utopia-ct-heading,
+      #utopia-screen .utopia-ct-slash {
         font-size: clamp(13px, 3.6vw, 15.5px) !important;
         font-weight: 700 !important;
-        color: #888888 !important;
+        line-height: 1.2 !important;
+        color: #000000 !important;
         margin-left: 0 !important;
         padding-left: 0 !important;
-      }
-
-      .project-screen .utopia-ct-slash {
         position: static !important;
-        margin-right: 0.28em !important;
-        color: #888888 !important;
       }
 
-      .project-screen .utopia-tech-stage {
+      #utopia-screen .utopia-ct-slash {
+        margin-right: 0.25em !important;
+      }
+
+      #utopia-screen .utopia-ct-overlay .utopia-ct-group:nth-child(1) .utopia-side-desc-body,
+      #utopia-screen .utopia-ct-overlay .utopia-ct-group:nth-child(2) .utopia-side-desc-body {
+        color: #000000 !important;
+        font-weight: 400 !important;
+        margin-top: 2px !important;
+      }
+
+      #utopia-screen .utopia-ct-paragraph {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: clamp(16px, 4.4vw, 22px) clamp(14px, 4.1vw, 20px) 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      #utopia-screen .utopia-ct-crocino {
+        display: none !important;
+      }
+
+      /* 3. Scritta grande UTOPIA dentro i margini + Utopia_orthogonal fade-in e docking preciso su Utopia_technology a 100% */
+      #utopia-screen .utopia-tech-stage {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding-top: clamp(56px, 12vh, 110px) !important;
         height: auto !important;
         min-height: 0 !important;
+        overflow: visible !important;
       }
 
-      .project-screen .utopia-tech-grid,
-      .project-screen .utopia-tech-cards {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: clamp(18px, 5vw, 26px) !important;
+      #utopia-screen .utopia-tech-flying-ortho {
+        position: sticky !important;
+        top: 26svh !important;
+        width: calc(100% - 2 * clamp(14px, 4.1vw, 20px)) !important;
+        max-width: none !important;
+        margin: 0 auto !important;
+        z-index: 5 !important;
+        order: 2 !important;
+      }
+
+      #utopia-screen .utopia-tech-bgword {
+        font-size: 24.5vw !important;
+        letter-spacing: -0.02em !important;
+        line-height: 0.85 !important;
+      }
+
+      #utopia-screen .utopia-tech-composite {
         width: 100% !important;
-        padding: 0 clamp(14px, 4.1vw, 20px) !important;
+        margin-left: 0 !important;
+        margin-top: clamp(220px, 38svh, 340px) !important;
+        order: 3 !important;
+      }
+
+      #utopia-screen .utopia-tech-media-wrap {
+        width: 100% !important;
+      }
+
+      #utopia-screen .utopia-tech-base-img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+
+      /* 4. Su Utopia_technology rimuove tutte le label (/ ADJUSTABLE HANDLEBAR, ecc.) lasciando SOLO le quote (980, 1500) */
+      #utopia-screen .utopia-tech-annot .utopia-tag {
+        display: none !important;
+      }
+
+      #utopia-screen .utopia-tech-annot .utopia-dim-text {
+        font-size: clamp(8px, 2.3vw, 11px) !important;
+        font-weight: 600 !important;
+      }
+
+      /* 5. Sotto Utopia_closing: / OPEN, / HAND-CARRY, / DRAGGING allineati sotto ciascuna bicicletta */
+      #utopia-screen .utopia-final-fullscreen {
+        width: 100% !important;
+        margin-top: clamp(46px, 12vw, 68px) !important;
+      }
+
+      #utopia-screen .utopia-final-caps {
+        display: none !important;
+      }
+
+      #utopia-screen .mobile-utopia-closing-caps {
+        display: block !important;
+        position: relative;
+        width: 100%;
+        height: clamp(26px, 7vw, 34px);
+        margin-top: clamp(10px, 2.8vw, 14px);
+      }
+
+      #utopia-screen .mobile-utopia-closing-cap {
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: clamp(11px, 3.1vw, 14px) !important;
+        font-weight: 400 !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0.015em !important;
+        color: #000000 !important;
+        text-transform: uppercase !important;
+        white-space: nowrap;
       }
 
       /* Adattamenti specifici CLIMBEX: overlay labels + design captions */
@@ -6752,6 +6880,11 @@
           <span class="utopia-tag" style="left: 29%;">/ OPEN CONFIGURATION</span>
           <span class="utopia-tag" style="left: 55%;">/ HAND-CARRY CONFIGURATION</span>
           <span class="utopia-tag" style="left: 76%;">/ DRAGGING CONFIGURATION</span>
+        </div>
+        <div class="mobile-utopia-closing-caps" aria-hidden="true">
+          <span class="mobile-utopia-closing-cap" style="left: 29%;">/ OPEN</span>
+          <span class="mobile-utopia-closing-cap" style="left: 55%;">/ HAND-CARRY</span>
+          <span class="mobile-utopia-closing-cap" style="left: 77%;">/ DRAGGING</span>
         </div>
       </div>
 
